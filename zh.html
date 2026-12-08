@@ -1158,7 +1158,7 @@ function buildStatic() {
   i18nStatic();
   const nIt = IT.filter(i => i.ob).length, nR = RL.filter(r => r.ob).length;
   scopeText();
-  $('foot').innerHTML = '<p>' + "泰坦之旅资料库 3.0.15 · 12-09 · ef44 · © 2026 贴吧用户_0taRWey，保留所有权利 · 玩家自制的非官方资料，免费，禁止商用 · 《泰坦之旅》版权归 THQ Nordic⁠​​‌‌​​​​​‌‌‌​‌​​​‌‌​​​​‌​‌​‌​​‌​​‌​‌​‌‌‌​‌‌​​‌​‌​‌‌‌‌​​‌​‌​​​‌​‌⁠" + '</p>'; { const d = document.createElement('div'); d.innerHTML = FOOT;   /* 3.0.5: the old footer's data notes, for Rules > About */
+  $('foot').innerHTML = '<p>' + "泰坦之旅资料库 3.0.15 · 12-09 · f534 · © 2026 贴吧用户_0taRWey，保留所有权利 · 玩家自制的非官方资料，免费，禁止商用 · 《泰坦之旅》版权归 THQ Nordic⁠​​‌‌​​​​​‌‌‌​‌​​​‌‌​​​​‌​‌​‌​​‌​​‌​‌​‌‌‌​‌‌​​‌​‌​‌‌‌‌​​‌​‌​​​‌​‌⁠" + '</p>'; { const d = document.createElement('div'); d.innerHTML = FOOT;   /* 3.0.5: the old footer's data notes, for Rules > About */
     window.TQABOUT = `<h3>${t('数据', 'Data')}</h3>` + [...d.querySelectorAll('p')].filter(p => /^(数据：|Data:|Item, affix)/.test(p.textContent)).map(p => p.outerHTML.replace(/^<p>(数据：|Data: )/, '<p>')).join(''); }
   const st = $('stages');
   st.innerHTML = `<button class="chip" aria-pressed="true" data-s="">${t('全部', 'All')}</button>` + ST.map(s => `<button class="chip" aria-pressed="false" data-s="${s[0]}" title="${esc(s[2])}"><span class="n">${STN[s[0]]}</span>${EST(s[0])}${esc(s[1])}</button>`).join('');
@@ -6739,7 +6739,7 @@ try { history.scrollRestoration = 'manual'; } catch (e) {}
   if (!sec || !box || !fr || !acts || !hdr || typeof MAPF !== 'string') return;
   /*WHEEL318 Safari on a Mac only: a wheel over the map that reached this page instead of the map page is handed over to it*/ if (/^((?!chrome|chromium|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent) && !navigator.maxTouchPoints) box.addEventListener('wheel', e => { try { const r = fr.getBoundingClientRect(), w = fr.contentWindow; if (w && typeof w.tqWheel === 'function' && w.tqWheel(e.clientX - r.left, e.clientY - r.top, e.deltaX, e.deltaY)) e.preventDefault(); } catch (x) {} }, { passive: false, capture: true });
   // the map page's version in its address: a stored older copy (the offline copy, the browser cache) is never put in the frame
-  const MSRC = MAPF + '?v=f866e87908'; let retried = 0, ready = false, want = null;
+  const MSRC = MAPF + '?v=e3e89f5582'; let retried = 0, ready = false, want = null;
   // a phone still run by the previous offline copy (it ignored the version) is retried once the new one has taken over
   const SW = navigator.serviceWorker; let swNew = false; try { if (SW) SW.addEventListener('controllerchange', () => { swNew = true; }); } catch (e) {}
   const afterSw = go => { if (!SW || !SW.controller || swNew) return go(); let done = false; const f = () => { if (!done) { done = true; go(); } };
@@ -7116,7 +7116,7 @@ var m0=/^#mech(?:\/([\w-]+))?$/.exec(location.hash);if(m0)show(true,m0[1]||null,
 var $=function(id){return document.getElementById(id);};
 var inp=$('xq'),box=$('xres'); if(!inp||!box) return;
 var ZH=(typeof LG!=='undefined'?LG:'zh')==='zh', T=function(a,b){return ZH?a:b;};
-var SXF="map/sx/zh.json?v=ec095c008f";
+var SXF="map/sx/zh.json?v=6c5832d9d9";
 var UX=ZH?{mon:'怪物',place:'地点',quest:'任务',npc:'商人和 NPC',item:'装备反查',shrine:'神坛和宝箱',more:'还有 {n} 条，全部显示',none:'没有找到。可以换个关键词，或用空格分开多个关键词。',load:'读取地图数据…',fail:'地图数据没有读取成功，请检查网络后再试。',ingear:'在「装备与专精」里还有 {n} 条 ›',inmech:'在「机制与公式」里还有 {n} 条 ›',inmap:'在「地图与任务」里还有 {n} 条 ›',at:'{n} 处',etc:'等 {n} 处',nick:'俗称',form:'另一形态',rel:'相关：',main:'主线',side:'支线',src:'{n} 个来源',top:'最多：',zone:'传送区域',sub:'地图',lbl:'区域名',portal:'传送门',noplace:'由任务或剧情生成，地图上没有刷怪点',orb:'晶球',durin:'杜林强化 强化 升级装备',caravan:'仓库',spn:'{n} 个刷怪点',pick:'选地图 ›',spon:'{n} 个刷怪点，在 {m} 张地图上',xback:'‹ 返回搜索结果',spnS:'召唤者的刷怪点 {n} 个',sponS:'召唤者的刷怪点 {n} 个，在 {m} 张地图上'}
   :{mon:'Monsters',place:'Places',quest:'Quests',npc:'Merchants & NPCs',item:'Where items drop',shrine:'Shrines & chests',more:'{n} more, show all',none:'Nothing found. Try another keyword, or several separated by spaces.',load:'Loading the map data…',fail:'The map data could not be loaded; check the connection and try again.',ingear:'{n} more in “Gear & Masteries” ›',inmech:'{n} more in “Mechanics” ›',inmap:'{n} more in “Maps & Quests” ›',at:'{n} places',at1:'{n} place',etc:'and {n} more',nick:'nickname',form:'other form',rel:'Involves: ',main:'Main',side:'Side',src:'{n} sources',top:'Most likely: ',zone:'Teleport area',sub:'Map',lbl:'Area',portal:'Portal',noplace:'spawned by a quest or the story; no spawn point on the map',orb:'orb',durin:'Durin upgrade enchant',caravan:'storage stash',spn:'{n} spawn points',pick:'choose a map ›',spon:'{n} spawn points on {m} maps',xback:'‹ Back to the results',spnS:'{n} spawn points of its summoner',sponS:'{n} spawn points of its summoner on {m} maps'};
 var E1={Boss:'\ue033',Hero:'\ue034',Champion:'\ue035',Quest:'\ue036'};
@@ -7159,7 +7159,7 @@ function index(){ if(IDX) return IDX; var L=[],add=function(g,name,text,side,go,
   /* places */
   var KN={z:UX.zone,c:UX.sub,l:UX.lbl,p:UX.portal};
   SX.l.forEach(function(l){ var go=l[3]!=null?'pt='+encodeURIComponent(pt(l[2],l[3],l[4]))+'&n='+encodeURIComponent(l[0]):'zc='+encodeURIComponent(l[2]);
-    add(1,l[0],place(l[2]),(l[1]==='p'?'\ue037 ':'')+KN[l[1]]+' · '+place(l[2]),go); });
+    add(1,l[0],place(l[2]),(l[1]==='p'?'\ue037 ':'')+KN[l[1]]+' · '+place(l[2]),go,'',SX.kw&&SX.kw[l[0]]); });   /*S64 hidden keywords (Jay 12-09): matched as other names, never shown*/
   /* marks grouped by map */
   SX.k.forEach(function(k){ var t=k[0],key=k[1],P=k[2]; if(!P.length) return;
     var gos=function(Q,n){return 'pt='+encodeURIComponent(Q.slice(0,40).map(function(p){return pt(key,p[0],p[1]);}).join(';'))+'&n='+encodeURIComponent(n);};
