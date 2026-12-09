@@ -19,7 +19,20 @@ iPhone / iPad「文件」App、微信等里直接点开 .html 文件是预览，
 转载分享请保留署名「贴吧用户_0taRWey」并注明出处。
 
 致谢：
-  感谢百度贴吧-泰坦之旅吧，和紫竹红枣tk、抓住未来、伊斯塔的星辰、用心做好自己、祁镇在草原望北京、轩辕梦羽、幽冥天使、moyezn等吧友的建议和反馈。
+  感谢百度贴吧-泰坦之旅吧
+  感谢泰坦之旅吧的玩家（按首字母排序，排名不分先后）
+    @an_anan_an
+    @chinagnr
+    @clxysnnu
+    @烈焰炽翼
+    @MoyeZN🌿
+    @无糖可乐太好喝了（@祁镇在草原望北京）
+    @轩辕梦羽♂
+    @伊斯塔的星辰
+    @用心做好自己
+    @幽冥天使
+    @抓住未来
+    @紫竹红枣tk
 
 ----
 Titan Quest Database · version 3.0.16
@@ -41,4 +54,17 @@ Titan Quest and its item names, texts, icons and data are (c) THQ Nordic. This i
 THQ Nordic, free of charge and for reference only; no commercial use. Please keep the credit when sharing.
 
 Acknowledgements:
-  Thanks to the Titan Quest forum on Baidu Tieba (百度贴吧-泰坦之旅吧), and to its members 紫竹红枣tk, 抓住未来, 伊斯塔的星辰, 用心做好自己, 祁镇在草原望北京, 轩辕梦羽, 幽冥天使, moyezn and others for their suggestions and feedback.
+  Thanks to the Titan Quest forum on Baidu Tieba (百度贴吧-泰坦之旅吧)
+  Thanks to the players of the forum (listed by first letter, in no particular order)
+    @an_anan_an
+    @chinagnr
+    @clxysnnu
+    @烈焰炽翼
+    @MoyeZN🌿
+    @无糖可乐太好喝了（@祁镇在草原望北京）
+    @轩辕梦羽♂
+    @伊斯塔的星辰
+    @用心做好自己
+    @幽冥天使
+    @抓住未来
+    @紫竹红枣tk
