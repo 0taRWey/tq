@@ -11,7 +11,7 @@ iPhone / iPad「文件」App、微信等里直接点开 .html 文件是预览，
 2.2.9 是最后一个 Android 安装包；网页版压缩包从 2.2.9 起不再提供。以后请直接用网站版。
 更新内容见 更新日志.txt。
 
-数据对应 PC Steam 2.10.21415 的《泰坦之旅：不朽之王》（Titan Quest Anniversary Edition，含全部资料片）。
+数据对应 PC Steam 2.10.21415 的《泰坦之旅》周年版（Titan Quest Anniversary Edition，含不朽王座、诸神黄昏、亚特兰迪斯、永恒余烬）。
 手机版（Android Google Play UE 3.0.5364、Android Google Play OE 3.0.5365、Android Google Play LE 3.0.5365，iOS App Store HD 3.0.5362、iOS App Store UE 3.0.5339）的需求公式系数和少数几件装备不同，其余装备数据相同；网页右上角的「PC / 手机」开关切到手机就按手机版显示和计算。
 
 版权：《泰坦之旅》（Titan Quest）及其物品名称、文字、图标和数据的版权归 THQ Nordic 所有。
