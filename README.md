@@ -75,7 +75,7 @@ Maps of all seven chapters, 55 teleport areas in all, with entrances and doors, 
 
 ## Also
 - **PC / Mobile switch.** The iOS and Android versions differ in the item requirement formulas, a few items, a few skill rules and one quest reward. Switch to Mobile and the site shows and computes them as on mobile; the Mechanics page lists the differences.
-- **Works offline.** On a phone, open the site and choose *Add to Home Screen*. After the first visit it opens full screen without a connection.
+- **Works offline.** On a phone, open the site and choose *Add to Home Screen* to open it full screen. What you have viewed also opens without a connection; in parts you have not viewed yet, icons and map pictures do not show offline.
 - **A search box for everything**: items, sets, affixes, relics and more.
 - **Rules & notes** (top right): how each part of the site works, the change log, and About.
 
@@ -107,6 +107,6 @@ This is an unofficial, non-commercial fan project, not affiliated with or endors
 - **地图与任务**：七个章节、55 个传送区域的地图，标出出入口、刷怪点、英雄和首领、任务人物、商人、神坛、宝箱；点怪物看三个难度的属性、技能和掉落；149 个任务按步骤列出，写明各难度的奖励，点步骤里的名字看它在地图上的位置；搜索框能找怪物（含俗称）、地点、任务、商人和 NPC、掉落物品、神坛和宝箱。
 - **机制与公式**：150 多条游戏机制，分基础、出手和命中、伤害、防御、附带效果、技能召唤和装备六类；每条先写结论，再有细节、例子、示意图或数值表；装备详情和职业BD模拟里属性旁的「?」直接打开对应的一条。
 
-另外：**PC / 手机开关**，切到手机就按手机版（Android Google Play UE 3.0.5364、Android Google Play OE 3.0.5365、Android Google Play LE 3.0.5365，iOS App Store HD 3.0.5362、iOS App Store UE 3.0.5339）显示和计算，差别列在机制页；可离线使用（「添加到主屏幕」）；网站有中文和英文两种语言，浏览器是中文时，打开首页自动进入中文页；右上角「规则说明」里有各部分的用法、更新日志和关于（含致谢）。
+另外：**PC / 手机开关**，切到手机就按手机版（Android Google Play UE 3.0.5364、Android Google Play OE 3.0.5365、Android Google Play LE 3.0.5365，iOS App Store HD 3.0.5362、iOS App Store UE 3.0.5339）显示和计算，差别列在机制页；可离线使用（「添加到主屏幕」；看过的内容离线也能打开，没看过的部分图标和地图图片离线时不显示）；网站有中文和英文两种语言，浏览器是中文时，打开首页自动进入中文页；右上角「规则说明」里有各部分的用法、更新日志和关于（含致谢）。
 
 整理：贴吧用户_0taRWey。感谢百度贴吧-泰坦之旅吧和吧里的玩家（名单见「规则说明 · 关于」）。《泰坦之旅》版权归 THQ Nordic 所有。

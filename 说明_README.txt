@@ -5,7 +5,7 @@
 地图：https://0tarwey.github.io/tq/map/zh.html （右上角「地图」进入；七个章节、55 个传送区域）。
 3.0.1 起只有中文和英文。原来德、法、西、意、巴西葡语、波兰、捷克、俄、乌克兰、日、韩 11 种语言的页面已删除，旧地址自动打开英文页。
 英文版的物品、词缀、技能、属性文字取自游戏自带英文文字。
-网站版完整打开过一次后，没网也能用。手机：用 Safari / Chrome 打开网址 → 分享或「⋮」→「添加到主屏幕」，以后点主屏幕上的「TQ 资料库」图标打开，全屏。
+网站版打开过以后，看过的内容没网也能打开；没看过的部分，图标和地图图片离线时不显示。手机：用 Safari / Chrome 打开网址 → 分享或「⋮」→「添加到主屏幕」，以后点主屏幕上的「TQ 资料库」图标打开，全屏。
 电脑：Edge / Chrome 可以「安装此站点为应用」。
 iPhone / iPad「文件」App、微信等里直接点开 .html 文件是预览，不运行脚本，属性列表会是空的。
 2.2.9 是最后一个 Android 安装包；网页版压缩包从 2.2.9 起不再提供。以后请直接用网站版。
@@ -42,7 +42,7 @@ Website: https://0tarwey.github.io/tq/ (English at the root, Chinese at zh.html;
 Maps: https://0tarwey.github.io/tq/map/ ("Maps" at the top right; all 7 chapters, 55 teleport areas).
 From 3.0.1 the site is in Chinese and English only. The pages in 11 more game languages (German, French, Spanish, Italian, Brazilian
 Portuguese, Polish, Czech, Russian, Ukrainian, Japanese, Korean) were removed; their old addresses open the English page.
-After one full visit it also works offline. Phones: open the address in Safari / Chrome → Share or "⋮" → Add to Home Screen; it then opens
+After a visit, what you have viewed also opens offline; in parts you have not viewed yet, icons and map pictures do not show offline. Phones: open the address in Safari / Chrome → Share or "⋮" → Add to Home Screen; it then opens
 full screen from the home-screen icon. Computers: "Install this site as an app" in Edge / Chrome.
 File previews (iOS Files app, chat apps) do not run scripts.
 2.2.9 is the last Android app, and from 2.2.9 there is no zip download; use the website. See 更新日志.txt for the change log.
