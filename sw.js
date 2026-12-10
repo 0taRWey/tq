@@ -1,10 +1,12 @@
 // 泰坦之旅资料库 3.0.16 — offline copy for "Add to Home Screen"
-const CACHE = 'tq-search-3.0.16-ea746a9b';
+const CACHE = 'tq-search-3.0.16-11ba2260';
 // 2.0.3: the page that registers this worker passes its own file name (sw.js?p=zh.html); only that page is stored up front,
 // other language pages are stored the first time they are opened
 const PAGES = ["zh.html", "index.html", "map/zh.html", "map/index.html"];   // 3.0.1: Chinese and English only
 const PG = PAGES.includes(new URL(location).searchParams.get('p')) ? new URL(location).searchParams.get('p') : 'index.html';
-const CORE = [PG, 'manifest.webmanifest', 'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'img/s0.webp', 'img/s1.webp', 'img/s10.webp', 'img/s11.webp', 'img/s12.webp', 'img/s13.webp', 'img/s14.webp', 'img/s15.webp', 'img/s16.webp', 'img/s17.webp', 'img/s18.webp', 'img/s19.webp', 'img/s2.webp', 'img/s20.webp', 'img/s21.webp', 'img/s22.webp', 'img/s23.webp', 'img/s24.webp', 'img/s3.webp', 'img/s4.webp', 'img/s5.webp', 'img/s6.webp', 'img/s7.webp', 'img/s8.webp', 'img/s9.webp'];
+const CORE = [PG, 'manifest.webmanifest', 'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'];
+// 3.0.16 (n435, Jay 12-10): the 25 icon sheets (img/s*.webp, 6.9 MB) are no longer stored at install; each is stored the first time
+// the page uses it (cache-first branch at the end)
 // 2.1.1: install stores the files one by one, so one failed download cannot make the install fail (a failed install used to leave
 // the old worker in charge, serving an old version for good)
 // 3.0.13: files whose address carries their version (?v=: map pictures, monster data) are kept across versions in KEEP; the older
