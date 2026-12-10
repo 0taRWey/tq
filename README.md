@@ -1,4 +1,4 @@
-# Titan Quest Gear Database
+# Titan Quest Database
 
 **A free, fan-made gear finder and build planner for _Titan Quest Anniversary Edition_ (all expansions, up to Eternal Embers).**
 
@@ -75,7 +75,7 @@ This is an unofficial, non-commercial fan project, not affiliated with or endors
 ---
 
 ## 中文简介
-**泰坦之旅装备资料库**是玩家自制、免费、非商业的工具，对应 PC 版《泰坦之旅：不朽之王》（含全部资料片）。网址：**https://0tarwey.github.io/tq/**（中文页：https://0tarwey.github.io/tq/zh.html）
+**泰坦之旅资料库**是玩家自制、免费、非商业的工具，对应 PC Steam 2.10.21415 的《泰坦之旅》周年版（Titan Quest Anniversary Edition，含不朽王座、诸神黄昏、亚特兰迪斯、永恒余烬）。网址：**https://0tarwey.github.io/tq/**（中文页：https://0tarwey.github.io/tq/zh.html）
 
 - **装备检索**：按属性排名装备、套装、镶嵌物、卷轴、药剂、钥匙，并查看词缀组合和数值范围。
 - **掉落来源**：列出每个来源的几率，包括怪物、宝箱（首领宝箱分首次击杀和再次击杀）、任务奖励和商人；可以隐藏只能拿一次的来源。
