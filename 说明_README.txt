@@ -1,4 +1,4 @@
-泰坦之旅资料库 · 版本 3.0.16
+泰坦之旅资料库 · 版本 3.0.17
 整理：贴吧用户_0taRWey
 
 网址：https://0tarwey.github.io/tq/ （首页是英文页，中文页是 zh.html；浏览器是中文时，打开首页自动进入中文页；右上角可切换）。
@@ -35,7 +35,7 @@ iPhone / iPad「文件」App、微信等里直接点开 .html 文件是预览，
     @紫竹红枣tk
 
 ----
-Titan Quest Database · version 3.0.16
+Titan Quest Database · version 3.0.17
 Compiled by 贴吧用户_0taRWey
 
 Website: https://0tarwey.github.io/tq/ (English at the root, Chinese at zh.html; the root opens the Chinese page when the browser is set to Chinese; switch at the top right).
