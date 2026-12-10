@@ -1149,7 +1149,7 @@ function buildStatic() {
   i18nStatic();
   const nIt = IT.filter(i => i.ob).length, nR = RL.filter(r => r.ob).length;
   scopeText();
-  $('foot').innerHTML = '<p>' + "Titan Quest Database 3.0.16 · 12-10 · 6c40 · © 2026 贴吧用户_0taRWey, all rights reserved · Unofficial fan-made reference, free, no commercial use · Titan Quest © THQ Nordic⁠​​‌‌​​​​​‌‌‌​‌​​​‌‌​​​​‌​‌​‌​​‌​​‌​‌​‌‌‌​‌‌​​‌​‌​‌‌‌‌​​‌​‌​​​‌‌​⁠" + '</p>'; { const d = document.createElement('div'); d.innerHTML = FOOT;   /* 3.0.5: the old footer's data notes, for Rules > About */
+  $('foot').innerHTML = '<p>' + "Titan Quest Database 3.0.16 · 12-10 · bb10 · © 2026 贴吧用户_0taRWey, all rights reserved · Unofficial fan-made reference, free, no commercial use · Titan Quest © THQ Nordic⁠​​‌‌​​​​​‌‌‌​‌​​​‌‌​​​​‌​‌​‌​​‌​​‌​‌​‌‌‌​‌‌​​‌​‌​‌‌‌‌​​‌​‌​​​‌‌​⁠" + '</p>'; { const d = document.createElement('div'); d.innerHTML = FOOT;   /* 3.0.5: the old footer's data notes, for Rules > About */
     window.TQABOUT = `<h3>${t('数据', 'Data')}</h3>` + [...d.querySelectorAll('p')].filter(p => /^(数据：|Data:|Item, affix)/.test(p.textContent)).map(p => p.outerHTML.replace(/^<p>(数据：|Data: )/, '<p>')).join(''); }
   const st = $('stages');
   st.innerHTML = `<button class="chip" aria-pressed="true" data-s="">${t('全部', 'All')}</button>` + ST.map(s => `<button class="chip" aria-pressed="false" data-s="${s[0]}" title="${esc(s[2])}"><span class="n">${STN[s[0]]}</span>${EST(s[0])}${esc(s[1])}</button>`).join('');
@@ -3215,8 +3215,14 @@ function coneInfo(mi, S) {
   return { v, w: v.map(a => a <= 90 ? 2 * a : 2 * (180 - a)), ranged };
 }
 let B = freshBuild();
-/*INT360*/ function bInt(b) { const I = v => Math.max(0, Math.floor(+v || 0)); if (!b) return b; if (b.lv !== undefined) b.lv = Math.max(1, I(b.lv)); if (Array.isArray(b.ml)) b.ml = b.ml.map(I); if (b.pts) for (const k of Object.keys(b.pts)) b.pts[k] = I(b.pts[k]); if (b.sk) for (const k of Object.keys(b.sk)) b.sk[k] = I(b.sk[k]); return b; }
+/*MDUP438 two equal masteries (the game does not allow it): keep mastery 1, clear mastery 2 and its bar points; MDUPW marks a loaded build that was fixed*/
+const MDUPW = new WeakSet();
+function mDup(b) { if (!b || !Array.isArray(b.m) || !(+b.m[0] >= 0) || +b.m[0] !== +b.m[1]) return false; b.m = [+b.m[0], -1]; b.ml = [+((b.ml || [])[0]) || 0, 0]; return true; }
+const MDUPMSG = () => t('这份BD的两个专精相同，游戏里不能这样选：已保留专精 1，清空了专精 2 和它的专精条点数。', 'Both masteries of this build were the same, which the game does not allow: mastery 1 is kept, mastery 2 and its bar points were cleared.');
+const mDupNote = b => MDUPW.has(b) ? t('。', '. ') + MDUPMSG() : '';
+/*INT360*/ function bInt(b) { if (b && mDup(b)) MDUPW.add(b); if (b && b.lr) { mDup(b.lr.st); mDup(b.lr.L); } const I = v => Math.max(0, Math.floor(+v || 0)); if (!b) return b; if (b.lv !== undefined) b.lv = Math.max(1, I(b.lv)); if (Array.isArray(b.ml)) b.ml = b.ml.map(I); if (b.pts) for (const k of Object.keys(b.pts)) b.pts[k] = I(b.pts[k]); if (b.sk) for (const k of Object.keys(b.sk)) b.sk[k] = I(b.sk[k]); return b; }
 try { const s = JSON.parse(localStorage.getItem('tq-build') || 'null'); if (s && s.pts) B = bInt(Object.assign(freshBuild(), s)); } catch (e) {}
+if (MDUPW.has(B)) setTimeout(() => toast(MDUPMSG(), 'warn'), 800);   /*MDUP438*/
 function saveBuild() { if (lvvGuard()) { renderSim(); return; } if (lrTick(false) === 'rev') { renderSim(); return; } try { localStorage.setItem('tq-build', JSON.stringify(bReal())); } catch (e) {} }
 if (!Array.isArray(B.curse)) B.curse = [];
 function qrGrp(q) { return !q ? '' : q.g === 'h' && q.dn ? 'h:' + q.dn + ':' + q.d : /jg14 - /.test(q.p || '') && q.d < 2 ? 'jg14:' + q.d : ''; }
@@ -4245,7 +4251,7 @@ function fitPanes() { document.querySelectorAll('.gpane-wrap').forEach(w => { fi
 try { window.addEventListener('resize', () => fitPanes()); } catch (e) {}
 function mastRows() {
   const pi = pointsInfo();
-  const mOpt = j => `<select data-b="m.${j}"><option value="-1">${t('（不选）', '(none)')}</option>${SIM.mast.map((M, i) => `<option value="${i}" ${B.m[j] === i ? 'selected' : ''}>${esc(M.n)}</option>`).join('')}</select>`;
+  const mOpt = j => `<select data-b="m.${j}"><option value="-1">${t('（不选）', '(none)')}</option>${SIM.mast.map((M, i) => i === B.m[1 - j] ? '' : `<option value="${i}" ${B.m[j] === i ? 'selected' : ''}>${esc(M.n)}</option>`).join('')}</select>`;   /*MDUP438 not the other slot's mastery*/
   return `<div class="mrow mtop">
       ${[0, 1].map(j => `<div class="mast"><span class="ml">${t('专精 ' + (j + 1), 'Mastery ' + (j + 1))}</span>${B.m[j] >= 0 ? ico(SIM.mast[B.m[j]].ic, 36) : ico(-1, 36)}${mOpt(j)}<label class="mlv">${t('专精条', 'Bar')} <input type="number" min="0" max="40" data-b="ml.${j}" value="${B.ml[j]}" title="${t('专精条等级', 'Mastery level')}" ${B.m[j] < 0 ? 'disabled' : ''}></label><button class="chip" data-mdetail="${j}" ${B.m[j] < 0 ? 'disabled' : ''}>${t('专精说明', 'Info')}</button></div>`).join('')}
       <div class="note ${pi.usedS > pi.haveS ? 'bad' : ''}">${t(`技能点：已用 ${pi.usedS} / ${pi.haveS}，${remTxt(pi.haveS - pi.usedS, 0)}（专精条和技能共用；每级 ${SIM.lv.skp} 点；任务奖励 ${pi.qS} 点，在下面「任务奖励」里勾选）`, `Skill points: ${pi.usedS} / ${pi.haveS}, ${remTxt(pi.haveS - pi.usedS, 1)} (shared by mastery bars and skills; ${SIM.lv.skp} per level; ${pi.qS} from quests, ticked under Quest rewards)`)}</div></div>`;
@@ -4549,6 +4555,7 @@ function simInput(e) {
     const p = el.dataset.b; let v = el.type === 'checkbox' ? el.checked : el.value;
     if (['lv', 'diff'].includes(p) || p.startsWith('pts.') || p.startsWith('ml.') || p.startsWith('m.')) v = +v || 0;
     if (p.startsWith('m.')) v = +el.value;
+    if (p.startsWith('m.') && v >= 0 && v === B.m[1 - +p.slice(2)]) { el.value = String(B.m[+p.slice(2)]); toast(t('两个专精不能选同一个（游戏里也不能）。', 'Both masteries cannot be the same one (the game does not allow it either).'), 'warn'); return; }   /*MDUP438*/
     if (el.type === 'number') v = Math.floor(v);   /*INT360 whole numbers only (7.5 broke the panel)*/
     if (p === 'lv') { v = clamp(v, 1, SIM.lv.max); if (full && +el.value !== v) el.value = v; }
     if (p.startsWith('ml.')) { v = clamp(v, 0, 40); const j = +p.slice(3); v = capPts('s', B.m[j] >= 0 ? +B.ml[j] || 0 : 0, v); if (+el.value !== v && (full || NUMHOLD === el)) el.value = v; }
@@ -5847,7 +5854,7 @@ function lrSnap(b) {
     pts: Object.fromEntries(LRA.map(k => [k, +((b.pts || {})[k]) || 0])), qr: [...new Set(b.qr || [])].sort((x, y) => x - y) };
 }
 const lrCopy = s => JSON.parse(JSON.stringify(s));
-function lrPut(b, s) { b.lv = s.lv; b.diff = s.diff; b.m = s.m.slice(); b.ml = s.ml.slice(); b.sk = Object.assign({}, s.sk); b.pts = Object.assign({}, s.pts); b.qr = s.qr.slice(); }
+function lrPut(b, s) { mDup(s); /*MDUP438*/ b.lv = s.lv; b.diff = s.diff; b.m = s.m.slice(); b.ml = s.ml.slice(); b.sk = Object.assign({}, s.sk); b.pts = Object.assign({}, s.pts); b.qr = s.qr.slice(); }
 function lrDiff(O, N) {
   const c = [], add = (k, f, a, b) => { if (a !== b) c.push({ k, f, a, b }); };
   add('lv', 0, O.lv, N.lv); add('diff', 0, O.diff, N.diff);
@@ -5875,6 +5882,7 @@ const LRBAD = () => ({ lv: t('等级只能升，不能降。点错了可以用�
   qr: t('领过的任务奖励不能退。点错了可以用「撤销上一步」。', 'A quest reward cannot be given back. Use Undo for a misclick.'),
   m2: t('游戏里 2 级才能选第一个专精。先「升 1 级」再选。', 'In the game the first mastery opens at level 2. Level up first.'),
   m8: t('游戏里 8 级才能选第二个专精。', 'In the game the second mastery opens at level 8.'),
+  mdup: t('两个专精不能选同一个（游戏里也不能）。', 'Both masteries cannot be the same one (the game does not allow it either).'),   /*MDUP438*/
   tier: LRTIER });
 let LRTIER = '';
 // compare the build with the last recorded state; record the changes, or undo a change the game does not allow
@@ -5892,6 +5900,7 @@ function lrTick(force) {
       if (c.k === 'm' && c.a < 0 && c.b >= 0) { const nm = N.m.filter(x => x >= 0).length; if (nm >= 2 && N.lv < 8) bad = 'm8'; else if (N.lv < 2) bad = 'm2'; }
       if (c.k === 'sk' && c.b > base) { const [mi, si] = String(c.f).split(':').map(Number), j = N.m.indexOf(mi), ml = j >= 0 ? N.ml[j] || 0 : 0; if (SIM.mast[mi] && SIM.mast[mi].sk[si] && ml < tierNeed(mi, si)) { bad = 'tier'; LRTIER = tierMsg(mi, si, ml); } }
     }
+    if (N.m[0] >= 0 && N.m[0] === N.m[1]) bad = 'mdup';   /*MDUP438*/
     if (bad) { LRBUSY = true; try { lrPut(B, O); if (O.diff !== N.diff) syncDiff(); } finally { LRBUSY = false; } toast(LRBAD()[bad], true); LRREV = Date.now(); return 'rev'; }
     const g = (R.g || 0) + 1; let shown = null, nAll = 0;
     for (const c of ch) {
@@ -6578,7 +6587,7 @@ function importDrawer() {
       alertMsg(!/^TQ[0-5]$/.test(k0) ? t('这不是本站的BD码：BD码以 TQ 开头，也可以粘贴整条分享链接。', 'This is not a build code from this site: codes start with TQ; a whole share link works too.')
         : /^TQ[135]$/.test(k0) && typeof DecompressionStream === 'undefined' ? t('这个浏览器不能解压BD码，请换新版浏览器再试。', 'This browser cannot decompress build codes; try a newer browser.')
         : t('BD码不完整或被改动过，可能复制时少了一段。请重新复制完整的BD码。', 'The code is incomplete or altered; part of it may have been left out when copying. Copy the whole code again.'), true); return; }
-    guardUnsaved('load', () => { B = nb; dReset(); saveBuild(); renderSim(); refreshSimBar(); $('drawer').hidden = true; window.scrollTo(0, 0); alertMsg(t(`已导入BD「${cleanName(B.nm) || clsName(clsKey(B))}」`, `Build "${cleanName(B.nm) || clsName(clsKey(B))}" imported`) + lrNote371(B)); }, () => { importDrawer(); const ta = $('bimpt'); if (ta) ta.value = txt; });
+    guardUnsaved('load', () => { B = nb; dReset(); saveBuild(); renderSim(); refreshSimBar(); $('drawer').hidden = true; window.scrollTo(0, 0); alertMsg(t(`已导入BD「${cleanName(B.nm) || clsName(clsKey(B))}」`, `Build "${cleanName(B.nm) || clsName(clsKey(B))}" imported`) + lrNote371(B) + mDupNote(B)); }, () => { importDrawer(); const ta = $('bimpt'); if (ta) ta.value = txt; });
   };
 }
 /*BDREC315 推荐BD: players' builds, grouped by class*/
@@ -6687,8 +6696,8 @@ async function drawerBuildClick(ev) {
   const byId = id => id === 'cur' ? SHOTCUR : BL.find(e => e.id === id);
   if (q('[data-rcmp],[data-bcmp]')) { if (await cmpClick(ev)) $('drawer').hidden = true; return true; }
   if ((b = q('[data-rflt]'))) { const D = $('drawer'), y = D.scrollTop; await recDrawer(b.dataset.rflt); D.scrollTop = y; return true; }
-  if ((b = q('[data-rload]'))) { const r = BDREC[+b.dataset.rload]; if (!r) return true; let nb; try { nb = importName(await readCode(r.c)); } catch (e) { alertMsg(t('这个BD码读不出来。', 'This build code could not be read.'), true); return true; } guardUnsaved('load', () => { B = nb; if (B.lr) B.lr.rf = 1; dReset(); CLEANSIG = bSig(B); saveBuild(); renderSim(); refreshSimBar(); if (CURTAB !== 'sim') showTab('sim'); window.scrollTo(0, 0); if (lrMeta(B.lr)) lrDrawer();   /* 3.0.4: a leveling build opens straight on its record */ else { $('drawer').hidden = true; alertMsg(t(`已载入「${cleanName(B.nm) || clsName(clsKey(B))}」`, `Loaded "${cleanName(B.nm) || clsName(clsKey(B))}"`)); } }, recDrawer); return true; }
-  if ((b = q('[data-bload]'))) { const e = byId(b.dataset.bload); if (!e) return; guardUnsaved('load', () => { B = unpackBuild(e.b); B.nm = e.nm || ''; dReset(); saveBuild(); renderSim(); refreshSimBar(); $('drawer').hidden = true; if (CURTAB !== 'sim') showTab('sim'); window.scrollTo(0, 0); alertMsg(t(`已载入「${bName(e)}」`, `Loaded "${bName(e)}"`)); }, listDrawer); return true; }
+  if ((b = q('[data-rload]'))) { const r = BDREC[+b.dataset.rload]; if (!r) return true; let nb; try { nb = importName(await readCode(r.c)); } catch (e) { alertMsg(t('这个BD码读不出来。', 'This build code could not be read.'), true); return true; } guardUnsaved('load', () => { B = nb; if (B.lr) B.lr.rf = 1; dReset(); CLEANSIG = bSig(B); saveBuild(); renderSim(); refreshSimBar(); if (CURTAB !== 'sim') showTab('sim'); window.scrollTo(0, 0); if (lrMeta(B.lr)) { lrDrawer(); if (MDUPW.has(B)) toast(MDUPMSG(), 'warn'); }   /* 3.0.4: a leveling build opens straight on its record */ else { $('drawer').hidden = true; alertMsg(t(`已载入「${cleanName(B.nm) || clsName(clsKey(B))}」`, `Loaded "${cleanName(B.nm) || clsName(clsKey(B))}"`) + mDupNote(B)); } }, recDrawer); return true; }
+  if ((b = q('[data-bload]'))) { const e = byId(b.dataset.bload); if (!e) return; guardUnsaved('load', () => { B = unpackBuild(e.b); B.nm = e.nm || ''; dReset(); saveBuild(); renderSim(); refreshSimBar(); $('drawer').hidden = true; if (CURTAB !== 'sim') showTab('sim'); window.scrollTo(0, 0); alertMsg(t(`已载入「${bName(e)}」`, `Loaded "${bName(e)}"`) + mDupNote(B)); }, listDrawer); return true; }
   if ((b = q('[data-bview]'))) { const e = byId(b.dataset.bview); const bl = e && await shotGet(e.id); if (bl) { DH.push('B:list'); NAVING = true; try { shotDrawer(e, bl, ''); } finally { NAVING = false; } } return true; }
   if ((b = q('[data-bcopy]'))) { const e = byId(b.dataset.bcopy); if (!e) return; DH.push(e === SHOTCUR ? Object.assign(() => shotDrawer(e, e.blob, ''), { lab: t('‹ 返回快照', '‹ Back to the snapshot') }) : 'B:list'); NAVING = true;
     try { if (e === SHOTCUR) await shareFlow(B, () => { saveBuild(); refreshSimBar(); }, t('分享当前BD', 'Share this build')); else { const bb = unpackBuild(e.b); bb.nm = e.nm || ''; await shareFlow(bb, () => { e.b.au = bb.au; if (bb.ad2) e.b.ad2 = bb.ad2; blSave(); }, bName(e)); } } finally { NAVING = false; } return true; }
@@ -6740,7 +6749,7 @@ document.addEventListener('input', ev => { if (ev.target && ev.target.id === 'bn
 document.addEventListener('change', ev => { if (ev.target && ev.target.id === 'bnm') { B.nm = cleanName(ev.target.value); ev.target.value = B.nm; saveBuild(); } });
 $('drawer').addEventListener('click', ev => { if (ev.target.closest('[data-rcmp],[data-bcmp],[data-rflt],[data-mysig],[data-mysok],[data-mysno],[data-rload],[data-bload],[data-bview],[data-bcopy],[data-bren],[data-bok],[data-bdel],[data-shsave],[data-shshare]')) { ev.preventDefault(); ev.stopPropagation(); drawerBuildClick(ev); } }, true);
 { const nv = navTo; navTo = code => { if (code === 'B:list') { listDrawer(); return; } nv(code); }; }
-function openShared() { const m = /[#&]b=([A-Za-z0-9_-]+)/.exec(location.hash); if (m) readCode(m[1]).then(b => { const prev = B, lost = !bEmpty(prev) && !bSaved(prev); B = importName(b); dReset(); saveBuild(); setTimeout(() => { alertMsg(t(`已打开分享的BD「${cleanName(B.nm) || clsName(clsKey(B))}」`, `Opened the shared build "${cleanName(B.nm) || clsName(clsKey(B))}"`) + lrNote371(B)); if (lost) keepPrev(prev); }, 600); try { history.replaceState(null, '', location.href.replace(/([#&])b=[A-Za-z0-9_-]+/, '$1').replace(/[#&]$/, '')); } catch (e) {} if (CURTAB === 'sim') { renderSim(); refreshSimBar(); } }).catch(() => setTimeout(() => alertMsg(t('分享链接里的BD码读不出来（链接可能不完整，或者浏览器太旧）。', 'The build code in this link could not be read (the link may be cut off, or the browser is too old).'), true), 600)); }
+function openShared() { const m = /[#&]b=([A-Za-z0-9_-]+)/.exec(location.hash); if (m) readCode(m[1]).then(b => { const prev = B, lost = !bEmpty(prev) && !bSaved(prev); B = importName(b); dReset(); saveBuild(); setTimeout(() => { alertMsg(t(`已打开分享的BD「${cleanName(B.nm) || clsName(clsKey(B))}」`, `Opened the shared build "${cleanName(B.nm) || clsName(clsKey(B))}"`) + lrNote371(B) + mDupNote(B)); if (lost) keepPrev(prev); }, 600); try { history.replaceState(null, '', location.href.replace(/([#&])b=[A-Za-z0-9_-]+/, '$1').replace(/[#&]$/, '')); } catch (e) {} if (CURTAB === 'sim') { renderSim(); refreshSimBar(); } }).catch(() => setTimeout(() => alertMsg(t('分享链接里的BD码读不出来（链接可能不完整，或者浏览器太旧）。', 'The build code in this link could not be read (the link may be cut off, or the browser is too old).'), true), 600)); }
 openShared();
 /*HASH360 a share link or #t= pasted into a tab that already has the site open only changes the hash: follow it too*/
 addEventListener('hashchange', () => { const sh = /[#&]b=[A-Za-z0-9_-]/.test(location.hash), m = /[#&]t=([a-z]+)/.exec(location.hash); if (!sh && !m) return; showTab(m && document.getElementById('tab-' + m[1]) ? m[1] : 'sim'); if (sh) openShared(); });
@@ -6760,7 +6769,7 @@ try { history.scrollRestoration = 'manual'; } catch (e) {}
   if (!sec || !box || !fr || !acts || !hdr || typeof MAPF !== 'string') return;
   /*WHEEL318 Safari on a Mac only: a wheel over the map that reached this page instead of the map page is handed over to it*/ if (/^((?!chrome|chromium|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent) && !navigator.maxTouchPoints) box.addEventListener('wheel', e => { try { const r = fr.getBoundingClientRect(), w = fr.contentWindow; if (w && typeof w.tqWheel === 'function' && w.tqWheel(e.clientX - r.left, e.clientY - r.top, e.deltaX, e.deltaY)) e.preventDefault(); } catch (x) {} }, { passive: false, capture: true });
   // the map page's version in its address: a stored older copy (the offline copy, the browser cache) is never put in the frame
-  const MSRC = MAPF + '?v=78bfc16f07'; let retried = 0, ready = false, want = null;
+  const MSRC = MAPF + '?v=a8ecc3effc'; let retried = 0, ready = false, want = null;
   // a phone still run by the previous offline copy (it ignored the version) is retried once the new one has taken over
   const SW = navigator.serviceWorker; let swNew = false; try { if (SW) SW.addEventListener('controllerchange', () => { swNew = true; }); } catch (e) {}
   const afterSw = go => { if (!SW || !SW.controller || swNew) return go(); let done = false; const f = () => { if (!done) { done = true; go(); } };
