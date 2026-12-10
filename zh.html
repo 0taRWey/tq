@@ -1115,6 +1115,9 @@ try { const m = /[#&]q=([^&]*)/.exec(location.hash); if (m) decodeURIComponent(m
 const slotSel = new Set(SLOTS), qualSel = new Set(['Common', 'Rare', 'Epic', 'Legendary', 'Quest']);
 
 try { if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && document.querySelector('link[rel="manifest"]')) navigator.serviceWorker.register('sw.js?p=' + encodeURIComponent(LGI[2])).then(r => r.update()).catch(() => {}); } catch (e) {}
+/*SHEET436 first visit: icon sheets drawn before the offline copy took over are asked for again once it has (it stores them; the browser cache answers)*/
+try { const SWC = navigator.serviceWorker; if (SWC && /^https?:$/.test(location.protocol) && !SWC.controller) SWC.addEventListener('controllerchange', () => {
+  const seen = new Set(); for (const e of performance.getEntriesByType('resource')) { const u = e.name; if (/\/img\/s\d+\.webp(\?|$)/.test(u) && !seen.has(u)) { seen.add(u); fetch(u).catch(() => {}); } } }, { once: true }); } catch (e) {}
 function stackTables(root) {
   for (const tb of (root || document).querySelectorAll('table.t:not(.pt2):not(.stk)')) {
     const rows = tb.rows; if (!rows.length) continue;
@@ -1148,7 +1151,7 @@ function buildStatic() {
   i18nStatic();
   const nIt = IT.filter(i => i.ob).length, nR = RL.filter(r => r.ob).length;
   scopeText();
-  $('foot').innerHTML = '<p>' + "泰坦之旅资料库 3.0.16 · 12-10 · 11ba · © 2026 贴吧用户_0taRWey，保留所有权利 · 玩家自制的非官方资料，免费，禁止商用 · 《泰坦之旅》版权归 THQ Nordic⁠​​‌‌​​​​​‌‌‌​‌​​​‌‌​​​​‌​‌​‌​​‌​​‌​‌​‌‌‌​‌‌​​‌​‌​‌‌‌‌​​‌​‌​​​‌​‌⁠" + '</p>'; { const d = document.createElement('div'); d.innerHTML = FOOT;   /* 3.0.5: the old footer's data notes, for Rules > About */
+  $('foot').innerHTML = '<p>' + "泰坦之旅资料库 3.0.16 · 12-10 · 6c40 · © 2026 贴吧用户_0taRWey，保留所有权利 · 玩家自制的非官方资料，免费，禁止商用 · 《泰坦之旅》版权归 THQ Nordic⁠​​‌‌​​​​​‌‌‌​‌​​​‌‌​​​​‌​‌​‌​​‌​​‌​‌​‌‌‌​‌‌​​‌​‌​‌‌‌‌​​‌​‌​​​‌​‌⁠" + '</p>'; { const d = document.createElement('div'); d.innerHTML = FOOT;   /* 3.0.5: the old footer's data notes, for Rules > About */
     window.TQABOUT = `<h3>${t('数据', 'Data')}</h3>` + [...d.querySelectorAll('p')].filter(p => /^(数据：|Data:|Item, affix)/.test(p.textContent)).map(p => p.outerHTML.replace(/^<p>(数据：|Data: )/, '<p>')).join(''); }
   const st = $('stages');
   st.innerHTML = `<button class="chip" aria-pressed="true" data-s="">${t('全部', 'All')}</button>` + ST.map(s => `<button class="chip" aria-pressed="false" data-s="${s[0]}" title="${esc(s[2])}"><span class="n">${STN[s[0]]}</span>${EST(s[0])}${esc(s[1])}</button>`).join('');
@@ -6759,7 +6762,7 @@ try { history.scrollRestoration = 'manual'; } catch (e) {}
   if (!sec || !box || !fr || !acts || !hdr || typeof MAPF !== 'string') return;
   /*WHEEL318 Safari on a Mac only: a wheel over the map that reached this page instead of the map page is handed over to it*/ if (/^((?!chrome|chromium|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent) && !navigator.maxTouchPoints) box.addEventListener('wheel', e => { try { const r = fr.getBoundingClientRect(), w = fr.contentWindow; if (w && typeof w.tqWheel === 'function' && w.tqWheel(e.clientX - r.left, e.clientY - r.top, e.deltaX, e.deltaY)) e.preventDefault(); } catch (x) {} }, { passive: false, capture: true });
   // the map page's version in its address: a stored older copy (the offline copy, the browser cache) is never put in the frame
-  const MSRC = MAPF + '?v=46e280cb5e'; let retried = 0, ready = false, want = null;
+  const MSRC = MAPF + '?v=1b97ce7f6e'; let retried = 0, ready = false, want = null;
   // a phone still run by the previous offline copy (it ignored the version) is retried once the new one has taken over
   const SW = navigator.serviceWorker; let swNew = false; try { if (SW) SW.addEventListener('controllerchange', () => { swNew = true; }); } catch (e) {}
   const afterSw = go => { if (!SW || !SW.controller || swNew) return go(); let done = false; const f = () => { if (!done) { done = true; go(); } };
