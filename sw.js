@@ -1,5 +1,5 @@
-// 泰坦之旅资料库 3.0.16 — offline copy for "Add to Home Screen"
-const CACHE = 'tq-search-3.0.16-c22694cd';
+// 泰坦之旅资料库 3.0.17 — offline copy for "Add to Home Screen"
+const CACHE = 'tq-search-3.0.17-ab4ed2d0';
 // 2.0.3: the page that registers this worker passes its own file name (sw.js?p=zh.html); only that page is stored up front,
 // other language pages are stored the first time they are opened
 const PAGES = ["zh.html", "index.html", "map/zh.html", "map/index.html"];   // 3.0.1: Chinese and English only
@@ -15,9 +15,13 @@ const KEEP = 'tq-keep';
 const later = (e, p) => { try { e.waitUntil(p); } catch (x) {} };   // keeps the worker alive for a store started after the answer
 const isV = u => new URL(u).searchParams.has('v') && !/\.html$/.test(new URL(u).pathname);
 let migrating = null;
+// 3.0.17 (n441, GAP441): a page (*.html) of an older version that the new version has not stored yet (its install could not download
+// it) is copied over before the older cache is deleted, so a returning reader always has a page to fall back on
+const isPage = u => /\.html$/.test(new URL(u).pathname);
 const migrate = () => migrating || (migrating = caches.keys().then(ks => ks.filter(k => k.startsWith('tq-search-') && k !== CACHE)
-  .reduce((p, k) => p.then(() => caches.open(k).then(o => o.keys().then(rs => caches.open(KEEP).then(kp => Promise.all(rs.filter(q => isV(q.url)).map(q =>
-    kp.match(q).then(h => h || o.match(q).then(x => x && kp.put(q, x))).catch(() => {}))))))
+  .reduce((p, k) => p.then(() => caches.open(k).then(o => o.keys().then(rs => Promise.all([caches.open(KEEP), caches.open(CACHE)]).then(([kp, nc]) => Promise.all(rs.map(q =>
+    (isV(q.url) ? kp.match(q).then(h => h || o.match(q).then(x => x && kp.put(q, x)))
+      : isPage(q.url) ? nc.match(q).then(h => h || o.match(q).then(x => x && nc.put(q, x))) : Promise.resolve()).catch(() => {}))))))
     .catch(() => {}).then(() => caches.delete(k))), Promise.resolve())).catch(() => {}));
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => Promise.all(CORE.map(u => c.add(u).catch(() => {}))))); });
 self.addEventListener('activate', e => { e.waitUntil(self.clients.claim()); migrate(); });
@@ -33,7 +37,10 @@ self.addEventListener('fetch', e => {
   // the background and replaces the stored copy for the next visit. Without a stored copy (first visit) it waits for the network as before.
   if (FRESH(r)) {   // SW3013
     let done; e.waitUntil(new Promise(ok => { done = ok; }));
-    e.respondWith(caches.open(CACHE).then(c => c.match(r, { ignoreSearch: !new URL(r.url).searchParams.has('v') }).then(hit => hit || (r.mode === 'navigate' && r.destination === 'document' ? c.match(PG) : undefined)).then(hit => {
+    const ign = { ignoreSearch: !new URL(r.url).searchParams.has('v') }, nav = r.mode === 'navigate' && r.destination === 'document';
+    // GAP441: no copy in this version's cache → a copy kept by an older version (not migrated yet) is used the same way
+    e.respondWith(caches.open(CACHE).then(c => c.match(r, ign).then(hit => hit || (nav ? c.match(PG) : undefined))
+      .then(hit => hit || caches.match(r, ign).then(h => h || (nav ? caches.match(PG) : undefined)).catch(() => undefined)).then(hit => {
       const keep = out => c.put(r, out).then(() => { const u = new URL(r.url); if (u.searchParams.has('v')) return c.keys().then(ks => Promise.all(ks.map(k => { const x = new URL(k.url); return x.pathname === u.pathname && x.search !== u.search ? c.delete(k) : 0; }))); }).catch(() => {});
       const type = res => ({ status: 200, headers: { 'Content-Type': res.headers.get('Content-Type') || 'text/html; charset=utf-8' } });
       if (!hit) {
