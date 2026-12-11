@@ -1,5 +1,5 @@
 // 泰坦之旅资料库 3.0.17 — offline copy for "Add to Home Screen"
-const CACHE = 'tq-search-3.0.17-1ca2c2f4';
+const CACHE = 'tq-search-3.0.17-9f12f0bb';
 // 2.0.3: the page that registers this worker passes its own file name (sw.js?p=zh.html); only that page is stored up front,
 // other language pages are stored the first time they are opened
 const PAGES = ["zh.html", "index.html", "map/zh.html", "map/index.html"];   // 3.0.1: Chinese and English only
@@ -28,6 +28,11 @@ self.addEventListener('activate', e => { e.waitUntil(self.clients.claim()); migr
 // 2.1.1: pages (and the manifest) are network-first: with a connection a refresh gets the new version at once (the server answers
 // 304 "not modified" when nothing changed, so nothing big is downloaded); offline, the stored copy is used. Images stay cache-first.
 const NET_WAIT = 4000;   // 2.2.7: ms the network gets before the stored copy of a page is shown
+// 3.0.17 (n447, NV447): a page that asks for it ({t:'tq-use-stored'}, its "Refresh" button) gets the stored copy at once on its next load
+let useAt = 0; self.addEventListener('message', e => { if (e.data && e.data.t === 'tq-use-stored') useAt = Date.now(); });
+// ... and the pages showing an address are told when a newer copy of it was stored after they were shown the old one
+const tell = u => { const p = new URL(u).pathname; let k = 0; const go = () => self.clients.matchAll({ type: 'window' }).then(cs => { cs = cs.filter(c => new URL(c.url).pathname === p);
+  if (cs.length) cs.forEach(c => c.postMessage({ t: 'tq-stored' })); else if (++k < 40) return new Promise(ok => setTimeout(ok, 250)).then(go); }).catch(() => {}); return go(); };
 const FRESH = r => r.mode === 'navigate' || /\.(html|webmanifest)$/.test(new URL(r.url).pathname);
 self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
@@ -50,9 +55,11 @@ self.addEventListener('fetch', e => {
           .catch(() => fetch(r).finally(done));
       }
       // a stored copy: the network gets NET_WAIT for the whole page, else the stored copy (the download carries on for next time)
+      if (nav && useAt && Date.now() - useAt < 15000) { useAt = 0; done(); return hit; }   // NV447 "Refresh": the copy just stored
+      let late = false;
       const net = fetch(r, { cache: 'no-cache' }).then(res => !res.ok ? res : res.blob().then(b => { const out = new Response(b, type(res)); return keep(out.clone()).then(() => out); }));
-      net.then(done, done);
-      return Promise.race([net.catch(() => hit), new Promise(ok => setTimeout(() => ok(hit), NET_WAIT))]);
+      net.then(res => late && nav && res && res.ok ? tell(r.url) : 0).then(done, done);   // NV447: the reader saw the old copy
+      return Promise.race([net.catch(() => hit), new Promise(ok => setTimeout(() => { late = true; ok(hit); }, NET_WAIT))]);
     })).catch(() => { done(); return fetch(r); }));
     return;
   }
