@@ -8,6 +8,9 @@ It runs in the browser. There's nothing to install and no account to make. The s
 
 **[English](https://0tarwey.github.io/tq/)** · [中文](https://0tarwey.github.io/tq/zh.html)
 
+### 📱 Android app
+The whole site in an app that **works offline**. Download **`TitanQuestDB_Android_3.1.0.apk`** from the [latest release](https://github.com/0taRWey/tq/releases/latest) (Android 7.0 or later). It installs over older versions and keeps your favourites and saved builds; the release page lists the SHA-256 and signing certificate so you can check your download.
+
 The site has three sections, **Gear & Masteries**, **Maps & Quests** and **Mechanics**, plus **Rules & notes** at the top right.
 
 ---
@@ -29,9 +32,12 @@ Each item page shows:
 - its base stats and the range each value can roll in;
 - which prefixes and suffixes it can roll at each difficulty (and with Durin's upgrade), and which combinations can actually occur;
 - the best combination for the stats you picked;
+- its attributes in the same order as the game shows them;
 - a **?** beside each attribute that opens its entry on the Mechanics page.
 
-You can star favorites and mark the items you own to keep track of your collection.
+For rare items, pick a prefix and a suffix to see the chance that one drop carries that pair on each difficulty.
+
+Tick 2–4 items to **compare them side by side**, with a *Differences only* switch. You can star favorites and mark the items you own to keep track of your collection, and filter by expansion (the expansions in your collection progress are links too).
 
 ### See where an item drops, and how often
 Every item lists where you can get it, most likely first:
@@ -75,7 +81,8 @@ Maps of all seven chapters, 55 teleport areas in all, with entrances and doors, 
 
 ## Also
 - **PC / Mobile switch.** The iOS and Android versions differ in the item requirement formulas, a few items, a few skill rules and one quest reward. Switch to Mobile and the site shows and computes them as on mobile; the Mechanics page lists the differences.
-- **Works offline.** On a phone, open the site and choose *Add to Home Screen* to open it full screen. What you have viewed also opens without a connection; in parts you have not viewed yet, icons and map pictures do not show offline.
+- **Android app.** Everything is inside the app, so it all works offline; see [Releases](https://github.com/0taRWey/tq/releases/latest).
+- **Works offline in the browser too.** On a phone, open the site and choose *Add to Home Screen* to open it full screen. What you have viewed also opens without a connection; in parts you have not viewed yet, icons and map pictures do not show offline.
 - **A search box for everything**: items, sets, affixes, relics and more.
 - **Rules & notes** (top right): how each part of the site works, the change log, and About.
 
@@ -101,12 +108,14 @@ This is an unofficial, non-commercial fan project, not affiliated with or endors
 ## 中文简介
 **泰坦之旅资料库**是玩家自制、免费、非商业的工具，对应 PC Steam 2.10.21415 的《泰坦之旅》周年版（Titan Quest Anniversary Edition，含不朽王座、诸神黄昏、亚特兰迪斯、永恒余烬）。网址：**https://0tarwey.github.io/tq/**（中文页：https://0tarwey.github.io/tq/zh.html）
 
+**安卓 App**：整站内置，不联网也能用；装过旧版的直接覆盖安装，收藏、BD 等数据保留。下载：[GitHub Releases](https://github.com/0taRWey/tq/releases/latest)；中国大陆地区下载：[百度网盘](https://pan.baidu.com/s/1BBQNHq2e3C6dMHR_F4wAyA?pwd=w66p)（提取码 w66p）· [夸克网盘](https://pan.quark.cn/s/e1281179f325?pwd=LsvR)（提取码 LsvR）。安装包 SHA-256 和签名证书指纹见 Release 页面和网站「规则说明 → 关于」。
+
 网站分三个板块：
 
-- **装备与专精**：按属性排名装备、套装、镶嵌物、卷轴、药剂、钥匙，词缀也能按属性排；每件物品有数值范围、各难度能出的前缀后缀和组合（含杜林强化），属性旁的「?」打开对应的机制说明。每件物品列出掉落来源和几率（怪物、宝箱、任务奖励、商人），点地点直接看地图。**职业BD模拟**：选专精和技能、加点、配装备（两套武器），开关技能、装备增益和神坛诅咒，人物面板随之变化；配装可以保存、用分享码或链接分享、和别的配装对比、按等级记录加点，也有推荐配装。
+- **装备与专精**：按属性排名装备、套装、镶嵌物、卷轴、药剂、钥匙，词缀也能按属性排；每件物品有数值范围、各难度能出的前缀后缀和组合（含杜林强化），属性按游戏里的顺序排列，属性旁的「?」打开对应的机制说明；特绿可以选一对前缀和后缀，看三个难度各自带上这一对的几率。勾 2～4 件装备可以并排对比；可以按资料片筛选，收集进度里的资料片也能点。每件物品列出掉落来源和几率（怪物、宝箱、任务奖励、商人），点地点直接看地图。**职业BD模拟**：选专精和技能、加点、配装备（两套武器），开关技能、装备增益和神坛诅咒，人物面板随之变化；配装可以保存、用分享码或链接分享、和别的配装对比、按等级记录加点，也有推荐配装。
 - **地图与任务**：七个章节、55 个传送区域的地图，标出出入口、刷怪点、英雄和首领、任务人物、商人、神坛、宝箱；点怪物看三个难度的属性、技能和掉落；149 个任务按步骤列出，写明各难度的奖励，点步骤里的名字看它在地图上的位置；搜索框能找怪物（含俗称）、地点、任务、商人和 NPC、掉落物品、神坛和宝箱。
 - **机制与公式**：150 多条游戏机制，分基础、出手和命中、伤害、防御、附带效果、技能召唤和装备六类；每条先写结论，再有细节、例子、示意图或数值表；装备详情和职业BD模拟里属性旁的「?」直接打开对应的一条。
 
-另外：**PC / 手机开关**，切到手机就按手机版（Android Google Play UE 3.0.5364、Android Google Play OE 3.0.5365、Android Google Play LE 3.0.5365，iOS App Store HD 3.0.5362、iOS App Store UE 3.0.5339）显示和计算，差别列在机制页；可离线使用（「添加到主屏幕」；看过的内容离线也能打开，没看过的部分图标和地图图片离线时不显示）；网站有中文和英文两种语言，浏览器是中文时，打开首页自动进入中文页；右上角「规则说明」里有各部分的用法、更新日志和关于（含致谢）。
+另外：**安卓 App**（见上）；**PC / 手机开关**，切到手机就按手机版（Android Google Play UE 3.0.5364、Android Google Play OE 3.0.5365、Android Google Play LE 3.0.5365，iOS App Store HD 3.0.5362、iOS App Store UE 3.0.5339）显示和计算，差别列在机制页；可离线使用（「添加到主屏幕」；看过的内容离线也能打开，没看过的部分图标和地图图片离线时不显示）；网站有中文和英文两种语言，浏览器是中文时，打开首页自动进入中文页；右上角「规则说明」里有各部分的用法、更新日志和关于（含致谢）。
 
 整理：贴吧用户_0taRWey。感谢百度贴吧-泰坦之旅吧和吧里的玩家（名单见「规则说明 · 关于」）。《泰坦之旅》版权归 THQ Nordic 所有。
