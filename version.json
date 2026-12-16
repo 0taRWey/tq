@@ -1,0 +1,34 @@
+{
+ "v": "3.1.0",
+ "date": "2026-12-16",
+ "build": "3d4d",
+ "apk": {
+  "v": "3.1.0",
+  "code": 301000,
+  "date": "2026-12-16",
+  "size": 88470305,
+  "sha256": "f15733be7c3ef4a030c865b2ff87312f3cbd4b64c46c4f046c76d3432dcf0431",
+  "file": "泰坦之旅资料库_Android_3.1.0.apk"
+ },
+ "channels": [
+  {
+   "zh": "百度网盘",
+   "en": "Baidu Netdisk",
+   "url": "https://pan.baidu.com/s/1BBQNHq2e3C6dMHR_F4wAyA?pwd=w66p",
+   "code": "w66p"
+  },
+  {
+   "zh": "夸克网盘",
+   "en": "Quark Cloud Drive",
+   "url": "https://pan.quark.cn/s/e1281179f325?pwd=LsvR",
+   "code": "LsvR"
+  },
+  {
+   "zh": "GitHub",
+   "en": "GitHub",
+   "url": "https://github.com/0taRWey/tq/releases/latest",
+   "code": ""
+  }
+ ],
+ "cert": "48:12:A9:B1:54:77:8F:2C:22:3B:08:31:F7:79:F3:88:7B:15:84:DC:30:C9:C8:5C:8A:F5:F1:15:F7:79:CC:56"
+}

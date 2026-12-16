@@ -1,5 +1,5 @@
-// 泰坦之旅资料库 3.0.20 — offline copy for "Add to Home Screen"
-const CACHE = 'tq-search-3.0.20-62ce1a85';
+// 泰坦之旅资料库 3.1.0 — offline copy for "Add to Home Screen"
+const CACHE = 'tq-search-3.1.0-3d4d9650';
 // 2.0.3: the page that registers this worker passes its own file name (sw.js?p=zh.html); only that page is stored up front,
 // other language pages are stored the first time they are opened
 const PAGES = ["zh.html", "index.html", "map/zh.html", "map/index.html"];   // 3.0.1: Chinese and English only
@@ -36,6 +36,7 @@ const tell = u => { const p = new URL(u).pathname; let k = 0; const go = () => s
 const FRESH = r => r.mode === 'navigate' || /\.(html|webmanifest)$/.test(new URL(r.url).pathname);
 self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
+  if (/\/version\.json$/.test(new URL(r.url).pathname)) return;   // APP470: the app's version file always comes from the network
   // 2.2.7: a slow or stalled connection (github.io is often slow or stalls in some regions) kept the page waiting until the browser
   // gave up, because the stored copy was only used when the request failed outright. Now the network gets NET_WAIT for the whole
   // page: when a stored copy exists and the download has not finished by then, the stored copy is shown; the download carries on in
