@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'self' https://tqdb.goatcounter.com/count; form-action 'none'; base-uri 'none'">
+<title>电脑 Steam 版补丁 · 泰坦之旅资料库</title>
+<meta name="description" content="《泰坦之旅》电脑 Steam 版补丁：让电脑版也有手机版的难度调整、自动喝药、自动拾取等功能。功能说明、安装和卸载方法。">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+:root{--bg:#eceeea;--panel:#fbfcfa;--ink:#1c2220;--muted:#515c57;--line:#d3d9d4;--line-ui:#737d78;--accent:#8a5a14;--accent-ink:#fff;--hl:#f3ead8;--warn:#9c3d12;--ok:#1f7a3a;--danger:#b52b22;--dis-ink:#4f5954;--f-disp:"Songti SC","Microsoft YaHei","PingFang SC",serif;--f-body:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;--f-num:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Cascadia Mono","Courier New",monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#121615;--panel:#1a1f1d;--ink:#e3e8e5;--muted:#97a39e;--line:#2d3532;--line-ui:#6e7a75;--accent:#d9a650;--accent-ink:#1a1408;--hl:#2e2717;--warn:#f08a5d;--ok:#5fcf7c;--danger:#ff7b72;--dis-ink:#9aa6a1;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.55;padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+button,select,input{font:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header{background:var(--panel);border-bottom:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-family:var(--f-disp);font-size:20px;margin:0;letter-spacing:.02em}
+h1 a{color:inherit;text-decoration:none}
+.langbox{position:relative;display:inline-flex;align-items:center;flex:none;border:1px solid var(--line-ui);border-radius:6px;background:var(--bg);color:var(--ink);padding:3px 8px;font-size:13px;line-height:1.4;white-space:nowrap}
+.langbox::after{content:'';margin-left:6px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}
+.langbox select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;padding:0;border:0;margin:0}
+.langbox:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+main{max-width:760px;margin:0 auto;padding:16px 16px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
+h2.tt{font-family:var(--f-disp);font-size:20px;margin:0;letter-spacing:.02em}
+.seg{display:inline-flex;border:1px solid var(--line-ui);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--muted);padding:5px 16px;font-weight:600;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.lede{margin:8px 0 14px}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px;padding:0;color:var(--muted);font-size:13px}
+.steps li{border-top:3px solid var(--line);padding-top:6px}
+.steps li.on{border-top-color:var(--accent)}
+.steps li[aria-current]{color:var(--ink);font-weight:700}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:12px;min-width:0}
+.panel>:first-child{margin-top:0}.panel>:last-child{margin-bottom:0}
+.hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px}
+h3{font-size:16px;margin:0 0 8px}.hd h3{margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.btn{background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent);border-radius:6px;padding:7px 14px;cursor:pointer;font-weight:700}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:disabled{background:transparent;color:var(--dis-ink);border:1px dashed var(--line-ui);cursor:default}
+.lk{border:0;background:transparent;color:var(--accent);padding:4px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-size:13px;white-space:nowrap}
+.note{font-size:12px;color:var(--muted);margin:6px 0}
+.warn{color:var(--warn);margin:6px 0}
+.err{color:var(--danger);white-space:pre-line;overflow-wrap:anywhere;margin:8px 0}.rest{overflow-wrap:anywhere;margin:8px 0}
+.okl{color:var(--ok);font-weight:700;margin:8px 0;overflow-wrap:anywhere}
+details{margin:8px 0}summary{cursor:pointer;color:var(--accent);min-height:24px}
+details ul{margin:6px 0;padding-left:20px}details li{margin:3px 0;overflow-wrap:anywhere}
+dl{margin:6px 0}dt{font-weight:600;margin-top:8px}dd{margin:2px 0 0}
+.dir{background:var(--hl);border-radius:6px;padding:9px 12px;font-weight:600;margin:0 0 4px}
+.dir i{color:var(--accent);font-style:normal;margin:0 8px}
+.it{display:grid;grid-template-columns:18px minmax(0,1fr);gap:0 10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer;min-height:44px}
+.it b{overflow-wrap:anywhere}.it .note{margin:0}.it .err{margin:2px 0 0;font-size:13px}
+.it.off{cursor:default}.it.off b{color:var(--muted)}
+input[type=checkbox],input[type=radio]{appearance:none;-webkit-appearance:none;width:18px;height:18px;margin:0;border:1px solid var(--line-ui);border-radius:4px;background:var(--panel);display:inline-grid;place-content:center;cursor:pointer;flex:none}
+input[type=radio]{border-radius:50%}
+input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent)}
+input[type=checkbox]:checked::after{content:'';width:9px;height:5px;border:solid var(--accent-ink);border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+input[type=radio]:checked{border-color:var(--accent)}input[type=radio]:checked::after{content:'';width:10px;height:10px;border-radius:50%;background:var(--accent)}
+input:disabled{border-style:dashed;cursor:default}
+input[type=text]{width:100%;max-width:280px;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line-ui);border-radius:6px;padding:6px 8px}
+input[type=file]{position:absolute;left:-9999px;width:1px;height:1px}
+.rad{display:flex;gap:8px;align-items:center;padding:6px 0;cursor:pointer;min-height:36px}
+code{font-family:var(--f-num);font-size:13px;overflow-wrap:anywhere}
+.cb{position:relative;margin:8px 0;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.cb .cl{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 6px 4px 10px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+.cb pre{margin:0;padding:8px 10px;overflow-x:auto;font-family:var(--f-num);font-size:13px;line-height:1.6;white-space:pre;-webkit-overflow-scrolling:touch}
+.cp{border:1px solid var(--line-ui);background:var(--panel);color:var(--ink);border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;min-height:26px;white-space:nowrap}
+.put ol{margin:6px 0;padding-left:22px}.put li{margin:4px 0}.put h4{margin:12px 0 4px;font-size:14px}
+.guide h3{font-size:18px;margin:26px 0 8px;font-family:var(--f-disp);scroll-margin-top:12px}.guide h4{font-size:16px;margin:18px 0 6px;scroll-margin-top:12px}.guide h5{font-size:14px;margin:14px 0 6px}
+.guide ul,.guide ol{padding-left:22px;margin:6px 0}.guide li{margin:4px 0}.guide p{margin:8px 0}.guide p,.guide li{overflow-wrap:anywhere}
+.guide a{color:var(--accent);text-underline-offset:3px}.toc{columns:2;column-gap:24px;margin-top:14px}.toc a{display:block;color:var(--accent);padding:4px 0;break-inside:avoid;text-underline-offset:3px}
+@media (max-width:860px){h1{font-size:18px}}
+@media (max-width:520px){.toc{columns:1}}
+.dlrow{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}.dlrow .note{margin:0}a.btn{display:inline-block;text-decoration:none}
+.fg h4{font-size:13px;color:var(--muted);font-weight:600;margin:16px 0 2px}.fg h4:first-of-type{margin-top:4px}
+.ft{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:9px 0;border-bottom:1px solid var(--line)}.ft:last-child{border-bottom:0}
+.ft b{font-weight:600}.ft span{grid-column:1/-1;color:var(--muted);font-size:13px}.ft i{font-style:normal;font-size:12px;color:var(--muted);white-space:nowrap;align-self:center}.ft i.on{color:var(--accent);font-weight:600}
+.panel ol,.panel ul{margin:6px 0;padding-left:22px}.panel li{margin:5px 0}.panel[data-s="other"] h4{margin:12px 0 4px}
+.tt .tag{display:inline-block;margin-left:10px;padding:1px 10px;border:1px solid var(--accent);border-radius:999px;color:var(--accent);font-family:var(--f-body);font-size:13px;font-weight:600;letter-spacing:0;vertical-align:3px;white-space:nowrap}
+code.nw{white-space:nowrap}.panel .dlrow+.note{margin-top:6px}.panel>p:not([class]){margin:6px 0}.panel>.dlrow.one{margin:8px 0}.panel>.dlrow.one:last-child{margin-bottom:0}
+</style>
+<style id="ctl498-css">
+:root{--h-head:30px;--h-btn:34px;--h-field:30px;--h-chip:24px}
+@media (max-width:860px){:root{--h-head:34px;--h-btn:36px;--h-field:36px;--h-chip:32px}}
+.panel{padding:12px}
+.langbox{height:var(--h-head);padding-top:0;padding-bottom:0}
+.seg{height:var(--h-btn);align-items:stretch}
+.seg button{padding-top:0;padding-bottom:0;line-height:1.3}
+.btn{min-height:var(--h-btn);padding-top:2px;padding-bottom:2px;line-height:1.3}
+a.btn{display:inline-flex;align-items:center;justify-content:center}
+input[type=text]{height:var(--h-field);padding-top:0;padding-bottom:0}
+.cp{min-height:var(--h-chip);padding-top:1px;padding-bottom:1px;line-height:1.3}
+.note code{font-size:12px}
+@media (max-width:860px),(pointer:coarse){
+.btn,.cp,h1 a,details>summary{position:relative}
+.btn::after,.cp::after,h1 a::after,details>summary::after,.seg button::after{content:"";position:absolute;left:0;right:0;top:-5px;bottom:-5px}
+.cp::after{top:-7px;bottom:-3px}
+h1 a::after,details>summary::after{top:-10px;bottom:-10px}
+.seg{overflow:visible}.seg button{position:relative}
+.seg>:first-child{border-radius:999px 0 0 999px}.seg>:last-child{border-radius:0 999px 999px 0}
+}
+</style>
+<style id="li498">svg.li{display:inline-block;width:1em;height:1em;vertical-align:-.125em;overflow:visible;flex:none;pointer-events:none}svg.li.f{margin:0 -.25em}svg.li.l{margin-right:4px}svg.li.r{margin-left:4px}svg.li.f.r{margin-left:0}.btn.star>svg.li,.btn.own>svg.li,.btn.icmp>svg.li,.appbtn>svg.li{transform:translateY(-.06em)}.cown>svg.li,.ccmp>svg.li,.bren>svg.li{width:14px;height:14px;display:block;margin:auto}.cstar>svg.li{width:17px;height:17px;display:block;margin:auto}.btn.close>svg.li,.ovx>svg.li{width:16px;height:16px;display:block;margin:auto}.qph button>svg.li,#mpop .mpx>svg.li,#platask .pa-x>svg.li,#dclose>svg.li,.icmpt th .icx>svg.li,.zoom button>svg.li{width:16px;height:16px;display:block;margin:auto}</style></head>
+<body>
+<script id="ct231">(function () {
+var W = window, D = document, N = navigator, END = 'https://tqdb.goatcounter.com/count', q = [], up = false, last = '', ref = '';
+var KIND = { page: ['页面', 'Page'], tab: ['标签页', 'Tab'], item: ['装备', 'Item'], set: ['套装', 'Set'], card: ['机制卡片', 'Mechanics card'], region: ['地图', 'Map'], act: ['动作', 'Action'] };
+W.tqCt = function () {};
+try {
+if (location.protocol !== 'https:' || location.hostname !== '0tarwey.github.io' || W.TQApp || W.top !== W || N.webdriver) return;
+if (N.doNotTrack === '1' || N.doNotTrack === 'yes' || W.doNotTrack === '1' || N.globalPrivacyControl) return;
+var m = /^https?:\/\/([^\/?#:]+)/.exec(D.referrer || ''); if (m && m[1] !== location.hostname) ref = m[1];
+} catch (e) { return; }
+function send(h) {
+if (N.onLine === false) return;
+var c = typeof AbortController === 'function' ? new AbortController() : null, u = END + '?p=' + encodeURIComponent(h.p) + '&t=' + encodeURIComponent(h.t) + (h.e ? '&e=1' : '') + (ref ? '&r=' + encodeURIComponent(ref) : '') + '&rnd=' + Math.random().toString(36).slice(2, 8);
+ref = '';
+try { fetch(u, { mode: 'no-cors', credentials: 'omit', cache: 'no-store', referrerPolicy: 'origin', keepalive: true, signal: c ? c.signal : undefined }).catch(function () {}); } catch (e) {}
+if (c) setTimeout(function () { c.abort(); }, 10000);
+}
+W.tqCt = function (kind, id, name) {
+try {
+var K = KIND[kind], en = !/^zh/i.test(D.documentElement.lang), l = en ? 'en' : 'zh'; id = String(id == null ? '' : id).replace(/^records\//, '').replace(/\.dbr$/, '');
+if (!K || !/^[a-z0-9_ .'()\/-]{1,120}$/i.test(id)) return;
+var h = { p: kind === 'act' ? l + '-' + id : '/' + l + '/' + kind + '/' + id, t: K[en ? 1 : 0] + ' · ' + String(name || id).replace(/<[^>]*>/g, '').replace(/[\u2061-\u2064\ufeff]/g, '').trim().slice(0, 80), e: kind === 'act' };
+if (h.p === last) return; last = h.p;
+if (up) send(h); else if (q.length < 6) q.push(h);
+} catch (e) {}
+};
+function go() { setTimeout(function () { up = true; q.splice(0).forEach(send); }, 1500); }
+function ready() { if (D.readyState === 'complete') go(); else W.addEventListener('load', go); }
+if (D.prerendering) D.addEventListener('prerenderingchange', ready, { once: true }); else ready();
+D.addEventListener('click', function (e) {
+var a = e.target && e.target.closest && e.target.closest('#appbtns a, a[data-ct]'); if (!a) return;
+var z = /^zh/i.test(D.documentElement.lang), H = { 'pan.baidu.com': ['baidu', '百度网盘', 'Baidu Netdisk'], 'pan.quark.cn': ['quark', '夸克网盘', 'Quark Cloud Drive'], 'github.com': ['github', 'GitHub', 'GitHub'] }[a.hostname] || ['other', '其他', 'other'];
+if (a.closest('#appbtns')) W.tqCt('act', 'app-download-' + H[0], (z ? '下载安卓 App（' : 'Android app download (') + (z ? H[1] : H[2]) + (z ? '）' : ')')); else { var P = { 'patch-baidu': ['patch-download-baidu', '下载电脑版补丁（百度网盘）', 'PC patch download (Baidu Netdisk)'], 'patch-quark': ['patch-download-quark', '下载电脑版补丁（夸克网盘）', 'PC patch download (Quark Cloud Drive)'], 'patch-github': ['patch-download-github', '下载电脑版补丁（GitHub）', 'PC patch download (GitHub)'], feedback: ['patch-feedback', '去补丁反馈帖', 'PC patch feedback thread'] }[a.getAttribute('data-ct')]; if (P) W.tqCt('act', P[0], z ? P[1] : P[2]); }
+}, true);
+})();</script>
+<header><h1><a id="home" href="zh.html">泰坦之旅资料库</a></h1><label class="langbox"><span id="langtx">中文</span><select id="lang"><option value="zh">中文</option><option value="en">English</option></select></label></header>
+<main data-l="zh">
+<div class="top"><h2 class="tt">电脑 Steam 版补丁</h2></div>
+<p class="lede">让电脑版也有手机版的难度调整、自动喝药、自动拾取等功能。不改游戏自己的文件，删掉就恢复原样；用过可选的 4 GB 小程序，要先点「还原」。</p>
+<section class="panel" data-s="download"><div class="dlrow"><a class="btn" href="https://pan.baidu.com/s/1BBQNHq2e3C6dMHR_F4wAyA?pwd=w66p" target="_blank" rel="noopener" data-ct="patch-baidu"><svg class="li l" data-i="download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12M6.5 10L12 15.5 17.5 10M3 21h18"/></svg>百度网盘（提取码 w66p）</a><a class="btn ghost" href="https://pan.quark.cn/s/e1281179f325?pwd=LsvR" target="_blank" rel="noopener" data-ct="patch-quark">夸克网盘（提取码 LsvR）</a><a class="btn ghost" href="https://github.com/0taRWey/tq/releases/tag/patch" target="_blank" rel="noopener" data-ct="patch-github">GitHub</a></div>
+<p class="note">三处的文件一样，都是最新版；更新内容和校验码也在里面。</p>
+<p class="warn">用之前请先备份存档。</p>
+<p class="note">只支持 Windows 上的《泰坦之旅》周年纪念版 PC Steam 2.10.21415。游戏是别的版本时补丁不会生效，游戏照原样运行。</p></section>
+<section class="panel" data-s="other"><h3>以前装过别的补丁</h3><p>本补丁里已经有声音和「互相折磨」闪退的修复。和旧补丁一起装，本补丁可能有一部分不生效，少数情况下整个不生效。先看你装过哪一种：</p><ul><li>4 GB 内存补丁（改 <code>TQ.exe</code>）：可以留着，不用再下载本页的 4 GB 小程序。</li><li>声音补丁（换 <code>Engine.dll</code>）：先换回原版。</li><li>「互相折磨」闪退补丁（换 <code>Game.dll</code>）：先换回原版。</li></ul><h4>怎么换回原版</h4><ol><li>关掉游戏，先备份存档。</li><li>留了备份的：把原来的 <code>Engine.dll</code>、<code>Game.dll</code> 放回游戏文件夹，覆盖现在的。</li><li>没留备份的：Steam 里右键点游戏 → 属性 → 已安装文件 → 验证游戏文件的完整性，等它做完。</li><li>再照下面「安装」装本补丁。游戏的选项里有「基本设定 2」，就是装好了。</li></ol><p class="warn">验证会把所有改过的游戏文件变回原版，包括别的补丁。4 GB 也会关掉，要用就重新打开一次。</p></section>
+<section class="panel" data-s="install"><h3>安装</h3><ol><li>关掉游戏，先备份存档：把「文档\My Games\Titan Quest - Immortal Throne」复制一份。</li><li>Steam 里右键点游戏 → 管理 → 浏览本地文件，打开游戏文件夹。</li><li>右键点下载的压缩包 → 属性，下面有「解除锁定」就勾上，点「确定」，再解压。</li><li>把压缩包里的 <code>dinput8.dll</code> 和 <code>TQPatch.ini</code> 放进游戏文件夹。</li></ol><p class="warn">游戏文件夹里已经有别的 <code>dinput8.dll</code> 时不要覆盖，两个不能一起用。</p></section>
+<section class="panel" data-s="feedback"><h3>反馈</h3><p>有问题，或者想说玩得顺不顺，都请到贴吧的反馈帖回复，写三样就够：</p><ol><li>你的电脑：Windows 版本和显卡。</li><li>游戏难度和难度调整，例如「传奇 x5」。</li><li>在哪里、在做什么、出了什么问题。</li></ol><p class="note">闪退或功能不对时，再用记事本打开游戏文件夹里的 <code>TQPatch.log</code>，把内容贴上来。再开一次游戏日志就重新写，先存好。不要发存档和账号。</p><div class="dlrow one"><a class="btn ghost" href="https://tieba.baidu.com/p/11332998841" target="_blank" rel="noopener" data-ct="feedback">去反馈帖</a></div></section>
+<section class="panel fg" data-s="features"><h3>有哪些功能</h3>
+<h4>难度和奖励</h4>
+<div class="ft"><b>难度调整</b><i>默认 关</i><span>x2 ~ x5，敌人更强更多，战利品也更多。只在你一个人玩时生效。</span></div>
+<div class="ft"><b>记住难度</b><i class="on">一直开</i><span>选人物时自动选好这个人物上次玩的难度，没有记录就选已解锁的最高难度。</span></div>
+<div class="ft"><b>米梅尔 ~ 知识守护神的奖励</b><i class="on">一直开</i><span>每个难度 +10 智力，每次读档都会算上，不写进存档。</span></div>
+<div class="ft"><b>那瑟斯的力量（吉尔菲王厅的大箱子）</b><i class="on">一直开</i><span>一个人玩时按难度掉：普通 [小]、史诗 [中]、传奇 [大]。难度调整关闭时 1 个，x2 ~ x5 时 2 ~ 5 个；另外照旧再掉 1 个 [小]。</span></div>
+<div class="ft"><b>桃花木箱（任务「富有的收藏家」）</b><i class="on">一直开</i><span>一个人玩时固定掉 1 个玉雕像，不会因为难度调整多掉。</span></div>
+<h4>药水和拾取</h4>
+<div class="ft"><b>自动使用生命药水、法力药水</b><i class="on">默认 20%</i><span>低于你选的百分比（10% ~ 60%）时自动喝，两种分开设。生命药水关闭时，法力药水也不自动喝。联机时也会自动喝，只给你自己的人物喝。</span></div>
+<div class="ft"><b>不缺时不喝药水</b><i class="on">一直开</i><span>生命、法力一点都不缺时不喝。喝法力药水时，先扣掉光环占用的法力，再决定喝哪一种。</span></div>
+<div class="ft"><b>泰坦巨人药水叠在一起</b><i class="on">默认 开</i><span>金蟾祝福给的泰坦巨人药水，和别处得到的同名药水叠成一组。</span></div>
+<div class="ft"><b>自动拾取</b><i>默认 不拾取</i><span>走到 3.5 米以内自动捡金币、药剂、遗物和符咒，共 5 档。</span></div>
+<h4>人物和宠物</h4>
+<div class="ft"><b>人物列表</b><i class="on">默认 开</i><span>选人物界面右边列出全部人物的名字、职业、等级，点一下就换。</span></div>
+<div class="ft"><b>靠装备双持</b><i class="on">一直开</i><span>装备带的技能能让你双持时（例如英灵战士的命运），副手也能拿武器。</span></div>
+<div class="ft"><b>近战范围技能</b><i class="on">一直开</i><span>角度超过 90° 时，也打得到身边和身后的敌人。敌人和宠物的技能也一样。只在你一个人玩时生效。</span></div>
+<div class="ft"><b>宠物默认行为</b><i>默认 攻守平衡</i><span>攻守平衡、主动进攻、全力防守，每次召唤出来就是你选的。</span></div>
+<h4>画面和界面</h4>
+<div class="ft"><b>装备名字显示词缀</b><i class="on">默认 开</i><span>原来不显示词缀的装备，名字里也都显示。只影响显示，不改属性。想关掉，把 <code>TQPatch.ini</code> 里的 <code>ShowAffixNames</code> 改成 0，回主菜单再进入游戏生效。</span></div>
+<div class="ft"><b>掉落的物品更快显示名字</b><i class="on">默认 开</i><span>掉出来约 3 秒就显示，还在滚动也一样，不用等它停稳；游戏速度是快速、极速时约 1 秒。看得到名字的金币、药剂、遗物、符咒，按「快速捡起」键就能捡。</span></div>
+<div class="ft"><b>日夜变化</b><i class="on">默认 开</i><span>可以关掉，关掉后一直是白天。</span></div>
+<div class="ft"><b>记住镜头距离</b><i class="on">默认 开</i><span>回主菜单时记下，下次进游戏恢复。</span></div>
+<div class="ft"><b>选人物界面不再等待</b><i class="on">默认 开</i><span>进选人物界面时不自动联网，也不弹网络错误的提示。玩多人游戏选「互联网」时，游戏会自己登录一次。</span></div>
+<div class="ft"><b>改正文字</b><i class="on">默认 开</i><span>改正简体中文 1,070 多条错字、误译和前后不一样的名字，还有英文约 70 条拼写错误。有些物品和怪物的名字会和网站上的写法不一样；想用游戏原来的文字，把 <code>TQPatch.ini</code> 里的 <code>TextFix</code> 改成 0，重启游戏。</span></div>
+<div class="ft"><b>传送的确认窗口不再自己消失</b><i class="on">默认 开</i><span>点传送门、船长以后弹出的确认窗口，附近有敌人或别的生物死掉也不会关，不用再回主菜单重进。想关掉，把 <code>TQPatch.ini</code> 里的 <code>KeepConfirmWindow</code> 改成 0，重启游戏生效。</span></div>
+<div class="ft"><b>任务「亡者不得安宁」的对话</b><i class="on">一直开</i><span>在简体中文 Windows 上不再是乱码。</span></div>
+<h4>问题修复</h4>
+<div class="ft"><b>减少闪退</b><i class="on">默认 开</i><span>打死怪、使用物品时触发「互相折磨」等技能，游戏可能闪退，这一种已修好。闪退还有别的原因，不保证以后不再闪退。</span></div>
+<div class="ft"><b>声音不再渐渐没了</b><i class="on">默认 开</i><span>多次回主菜单后，声音会渐渐没了，已修好。装了别的声音修复时，这一项自动不开。</span></div>
+<div class="ft"><b>掉落物放回</b><i class="on">默认 开</i><span>离掉出来的地方 5 米以上、或低 2 米以上的，放回掉出来的地方。只在你一个人玩时生效。不想要可在 <code>TQPatch.ini</code> 把 <code>KeepDropsNearby</code> 改成 0，重启游戏生效。</span></div></section>
+<section class="panel" data-s="settings"><h3>改设置</h3><ul><li>游戏里：选项 → 基本设定 2，改完点「好的」。</li><li>难度调整只能在主菜单改，下次进入游戏生效。</li><li>日夜变化：选项 → 图像。</li><li>联网玩不了时，用记事本把 <code>TQPatch.ini</code> 里的 <code>SkipOnlineLogin</code> 改成 0，重启游戏。</li><li>联机时不想自动喝药，把 <code>TQPatch.ini</code> 里的 <code>AutoPotionInMultiplayer</code> 改成 0。</li><li>从旧版升级：退出游戏，用新包里的 <code>dinput8.dll</code> 和 <code>TQPatch.ini</code> 覆盖旧的，两个都覆盖最省事，自己改过的设置会回到默认。想留住自己改过的设置，就只换 <code>dinput8.dll</code>，不覆盖 <code>TQPatch.ini</code>，旧文件里没有的新设置照默认开着。想关掉改正文字，旧文件里没有这一行的，在最后加上 <code class="nw">TextFix = 0</code>。用过 4 GB 小程序的，不用再用一次。</li></ul></section>
+<section class="panel" data-s="4gb"><h3>可用内存 4 GB（可选）</h3><p>游戏原来最多用 2 GB 内存。怪很多、玩很久会闪退时，可以打开试试；没有这种情况就不用开。</p><p class="note">4 GB 小程序和补丁放在一起，用本页最上面的下载地址。</p><ul><li>要 64 位 Windows。放进游戏文件夹双击，点「打开 4GB」。</li><li>第一次双击时 Windows 可能提示「已保护你的电脑」，点「更多信息」→「仍要运行」。</li><li>用 Steam 验证游戏文件、或游戏更新以后，要再打开一次。</li></ul><p class="note">它只改 <code>TQ.exe</code> 开头的一个标记和校验和，会先备份，点「还原」就变回原样。</p></section>
+<section class="panel" data-s="faq"><h3>常见问题</h3>
+<div class="ft"><b>从旧版升级，自己改过的设置没了？</b><span>新包里的 <code>TQPatch.ini</code> 盖掉了旧的。想留住设置，只换 <code>dinput8.dll</code>，旧的 <code>TQPatch.ini</code> 留着就行；旧文件里没有的新设置，照默认开着。</span></div>
+<div class="ft"><b>设置里「菜单场景」第五项是英文 Eternal Embers？</b><span>游戏原来的中文就是这样。补丁会写成「永恒余烬」；还是英文的，看 <code>TQPatch.ini</code> 里 <code>TextFix</code> 是不是 1（没有这一行也算开着），再看补丁是不是最新版。</span></div>
+<div class="ft"><b>「快速捡起」键为什么不捡装备？</b><span>原版这个键就只捡金币、药剂、遗物和符咒，装备要用鼠标点名字捡。</span></div>
+<div class="ft"><b>镜头没有恢复？</b><span>先看补丁是不是最新版（<code>TQPatch.log</code> 第一行写着版本）；再看 <code>TQPatch.ini</code> 里 <code>RememberCamera</code> 是不是 1。镜头只在回主菜单时记，直接关窗口或闪退，下次用的是上一次记下的。游戏装在不能写文件的文件夹时也记不下来。</span></div>
+<div class="ft"><b>东西掉进地下、落到够不着的地方？</b><span>补丁会放回掉出来的地方（只在一个人玩时）。比掉出来的地方低不到 2 米、也没有远过 5 米的，不放回：名字看得见时，用鼠标点名字可以捡；金币、药剂、遗物、符咒也可以走过去按「快速捡起」。</span></div>
+<div class="ft"><b>地图缩放每次进游戏都变回最大？</b><span>原版就是这样，不是补丁引起的：这一局没打开过地图，或者在游戏里点了设置的「好的」，缩放就记不住。每局打开一次地图、动一下鼠标再关，就能记住；要改设置，先调好缩放、回一次主菜单。</span></div></section>
+<section class="panel" data-s="uninstall"><h3>卸载</h3><ol><li>靠装备双持的人物，先把副手的第二把武器卸下来，存好退出。</li><li>打开过 4 GB 的，关掉游戏后先双击 <code>TQPatch_4GB.exe</code>，点「还原」。</li><li>从游戏文件夹删掉 <code>dinput8.dll</code> 和名字以 <code>TQPatch</code> 开头的文件。</li></ol><p class="note">存档照常能用。先删了文件、忘了还原 4 GB 的，把 <code>TQPatch_4GB.exe</code> 放回去点「还原」，或者用 Steam 的「验证游戏文件完整性」。</p></section>
+</main>
+<main data-l="en" hidden>
+<div class="top"><h2 class="tt">PC Steam Patch</h2></div>
+<p class="lede">Brings mobile features to the PC version: Difficulty Multiplier, automatic potions, automatic pickup and more. The game's own files are not changed; delete the patch and everything is back as it was. If you used the optional 4 GB tool, press “Restore” first.</p>
+<section class="panel" data-s="download"><div class="dlrow"><a class="btn" href="https://github.com/0taRWey/tq/releases/tag/patch" target="_blank" rel="noopener" data-ct="patch-github"><svg class="li l" data-i="download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12M6.5 10L12 15.5 17.5 10M3 21h18"/></svg>GitHub</a><a class="btn ghost" href="https://pan.baidu.com/s/1BBQNHq2e3C6dMHR_F4wAyA?pwd=w66p" target="_blank" rel="noopener" data-ct="patch-baidu">Baidu Netdisk (code w66p)</a><a class="btn ghost" href="https://pan.quark.cn/s/e1281179f325?pwd=LsvR" target="_blank" rel="noopener" data-ct="patch-quark">Quark Cloud Drive (code LsvR)</a></div>
+<p class="note">All three have the same latest files, with the update notes and checksums.</p>
+<p class="warn">Back up your saves before using it.</p>
+<p class="note">Windows only, for Titan Quest Anniversary Edition, PC Steam 2.10.21415. On any other game version the patch does nothing and the game runs as usual.</p></section>
+<section class="panel" data-s="other"><h3>If you already use other patches</h3><p>This patch already includes the sound fix and the Mutual Suffering crash fix. Together with an older patch, part of it may not work, and in a few cases none of it. Check which ones you have:</p><ul><li>4 GB memory patch (changes <code>TQ.exe</code>): you can keep it. You do not need the 4 GB tool on this page.</li><li>Sound patch (replaces <code>Engine.dll</code>): go back to the original file first.</li><li>Mutual Suffering crash patch (replaces <code>Game.dll</code>): go back to the original file first.</li></ul><h4>How to go back to the original files</h4><ol><li>Close the game and back up your saves.</li><li>If you kept the original <code>Engine.dll</code> and <code>Game.dll</code>: copy them back into the game folder and overwrite the current ones.</li><li>If you did not: in Steam, right-click the game → Properties → Installed Files → Verify integrity of game files, and wait until it is done.</li><li>Then follow “Install” below. When the game options have a “General 2” page, the patch is working.</li></ol><p class="warn">Verifying restores every changed game file, including those of other patches. The 4 GB setting is turned off too; turn it on again if you need it.</p></section>
+<section class="panel" data-s="install"><h3>Install</h3><ol><li>Close the game and back up your saves: copy the folder “Documents\My Games\Titan Quest - Immortal Throne”.</li><li>In Steam, right-click the game → Manage → Browse local files to open the game folder.</li><li>Right-click the downloaded zip → Properties. If there is an “Unblock” box, check it and press “OK”, then extract.</li><li>Copy <code>dinput8.dll</code> and <code>TQPatch.ini</code> from the zip into the game folder.</li></ol><p class="warn">If another <code>dinput8.dll</code> is already in the game folder, do not overwrite it: the two cannot be used together.</p></section>
+<section class="panel" data-s="feedback"><h3>Feedback</h3><p>Tell us about problems, or simply how it runs, in the feedback thread on Baidu Tieba (English is fine). Three things are enough:</p><ol><li>Your PC: Windows version and graphics card.</li><li>Game difficulty and Difficulty Multiplier, for example “Legendary x5”.</li><li>Where you were, what you were doing and what went wrong.</li></ol><p class="note">If the game crashed or a feature did not work, also open <code>TQPatch.log</code> in the game folder with Notepad and paste its text. Save it before you start the game again, because the log starts over each time. Do not post saves or account details.</p><div class="dlrow one"><a class="btn ghost" href="https://tieba.baidu.com/p/11332998841" target="_blank" rel="noopener" data-ct="feedback">Feedback thread</a></div></section>
+<section class="panel fg" data-s="features"><h3>Features</h3>
+<h4>Difficulty and rewards</h4>
+<div class="ft"><b>Difficulty Multiplier</b><i>Default: Off</i><span>x2–x5: stronger and more enemies, and more loot. Works only when no one else is in your game.</span></div>
+<div class="ft"><b>Remember difficulty</b><i class="on">Always on</i><span>Selecting a character sets the difficulty that character last played on, or the highest unlocked one if there is no record.</span></div>
+<div class="ft"><b>Mimer ~ Keeper of Knowledge reward</b><i class="on">Always on</i><span>+10 Intelligence per difficulty, counted every time you load a character, not written to the save.</span></div>
+<div class="ft"><b>The Power of Nerthus (Large Chest in King Gylfi's Hall)</b><i class="on">Always on</i><span>While you play alone it drops by difficulty: Essence on Normal, Embodiment on Epic, Incarnation on Legendary. One with the Difficulty Multiplier off, 2–5 at x2–x5, plus one Essence as before.</span></div>
+<div class="ft"><b>Mahogany Chest (quest “The Wealthy Collector”)</b><i class="on">Always on</i><span>Drops one Jade Figurine while you play alone, whatever the Difficulty Multiplier.</span></div>
+<h4>Potions and pickup</h4>
+<div class="ft"><b>Automatic health and energy potions</b><i class="on">Default: 20%</i><span>Drinks a potion when health or energy drops below the percentage you choose (10%–60%), set separately. With health potions off, energy potions are not used automatically either. Also works in multiplayer, only for your own character.</span></div>
+<div class="ft"><b>No wasted potions</b><i class="on">Always on</i><span>Nothing is used when no health or energy is missing. For energy potions, energy reserved by auras is left out before the game picks which one to use.</span></div>
+<div class="ft"><b>Titanic potions stack together</b><i class="on">Default: On</i><span>Titanic potions from Blessing of Jin Chan go into the same stack as those from anywhere else.</span></div>
+<div class="ft"><b>Automatic pickup</b><i>Default: Off</i><span>Picks up gold, potions, relics and charms within 3.5 m. Five settings to choose from.</span></div>
+<h4>Characters and pets</h4>
+<div class="ft"><b>Character list</b><i class="on">Default: On</i><span>The character screen lists all your characters with name, class and level. Click one to switch.</span></div>
+<div class="ft"><b>Dual wield from equipment</b><i class="on">Always on</i><span>When an equipped item's skill allows dual wielding (for example Einherjar's Fate), you can hold a weapon in your off hand.</span></div>
+<div class="ft"><b>Melee area skills</b><i class="on">Always on</i><span>Skills wider than 90° also hit enemies beside and behind you. The same goes for skills of enemies and pets. Works only when no one else is in your game.</span></div>
+<div class="ft"><b>Pet default behavior</b><i>Default: Set to Normal</i><span>Choose “Set to Normal”, “Set to Aggressive” or “Set to Defensive”; it applies every time you summon a pet.</span></div>
+<h4>Display and interface</h4>
+<div class="ft"><b>Affix names on equipment</b><i class="on">Default: On</i><span>Also shown on items that used to hide them. Display only; item stats are not changed. To turn it off, set <code>ShowAffixNames</code> to 0 in <code>TQPatch.ini</code>; this applies after you return to the main menu and enter a game again.</span></div>
+<div class="ft"><b>Dropped items show names sooner</b><i class="on">Default: On</i><span>About 3 seconds after they drop, even while still rolling; about 1 second at game speed Fast and Very Fast. Gold, potions, relics and charms can be taken with Quick Pickup as soon as the name shows.</span></div>
+<div class="ft"><b>Day-night cycle</b><i class="on">Default: On</i><span>Can be turned off; it is then always daytime.</span></div>
+<div class="ft"><b>Remember camera distance</b><i class="on">Default: On</i><span>Saved when you return to the main menu and restored the next time you enter a game.</span></div>
+<div class="ft"><b>No wait on the character screen</b><i class="on">Default: On</i><span>The character screen no longer logs in online or shows a network error. When you choose Internet for a multiplayer game, the game logs in by itself once.</span></div>
+<div class="ft"><b>Text corrections</b><i class="on">Default: On</i><span>More than 1,070 Simplified Chinese texts (wrong characters, mistranslations, names written in more than one way) and about 70 English spelling mistakes. The names of some items and monsters are written differently from those on this site. To use the game's original text, set <code>TextFix</code> to 0 in <code>TQPatch.ini</code> and restart the game.</span></div>
+<div class="ft"><b>Confirmation windows stay open</b><i class="on">Default: On</i><span>The window that asks before a portal or a captain takes you somewhere no longer disappears when an enemy or another creature dies nearby, so you no longer have to go back to the main menu and enter the game again. To turn it off, set <code>KeepConfirmWindow</code> to 0 in <code>TQPatch.ini</code>; this applies after you restart the game.</span></div>
+<div class="ft"><b>Dialogs of the quest “No Peace for the Fallen”</b><i class="on">Always on</i><span>No longer garbled on Simplified Chinese Windows.</span></div>
+<h4>Bug fixes</h4>
+<div class="ft"><b>Fewer crashes</b><i class="on">Default: On</i><span>The game could crash when a kill or a used item triggers a skill such as Mutual Suffering; this is fixed. Crashes have other causes too, so some may remain.</span></div>
+<div class="ft"><b>Sounds no longer fade out</b><i class="on">Default: On</i><span>Sounds went missing after returning to the main menu many times; this is fixed. If another sound fix is installed, this one stays off.</span></div>
+<div class="ft"><b>Put drops back</b><i class="on">Default: On</i><span>Items that end up more than 5 m away from where they dropped, or more than 2 m below it, are put back there. Only while you are the only player. To turn it off, set <code>KeepDropsNearby</code> to 0 in <code>TQPatch.ini</code>; this applies after you restart the game.</span></div></section>
+<section class="panel" data-s="settings"><h3>Settings</h3><ul><li>In game: Options → General 2, then “OK”.</li><li>Difficulty Multiplier can be changed only in the main menu and applies the next time you enter a game.</li><li>Day-night cycle: Options → Graphics.</li><li>If you cannot play online, set <code>SkipOnlineLogin</code> to 0 in <code>TQPatch.ini</code> with Notepad and restart the game.</li><li>To turn off automatic potions in multiplayer, set <code>AutoPotionInMultiplayer</code> to 0 in <code>TQPatch.ini</code>.</li><li>Upgrading: close the game and copy <code>dinput8.dll</code> and <code>TQPatch.ini</code> from the new zip over the old ones. Replacing both is easiest, but settings you changed go back to default. To keep your own settings, replace only <code>dinput8.dll</code> and do not overwrite <code>TQPatch.ini</code>; new settings that are not in the old file are then on by default. To turn off the text corrections: if your old file does not have this line, add <code class="nw">TextFix = 0</code> at the end. If you used the 4 GB tool before, you do not need to run it again.</li></ul></section>
+<section class="panel" data-s="4gb"><h3>4 GB of memory (optional)</h3><p>The game normally uses at most 2 GB of memory. Try this if it crashes with many enemies or after a long session; otherwise leave it off.</p><p class="note">The 4 GB tool is in the same place as the patch: use the download links at the top of this page.</p><ul><li>Needs 64-bit Windows. Put it in the game folder, double-click it and press “Turn on 4GB”.</li><li>The first time, Windows may show “Windows protected your PC”: choose “More info”, then “Run anyway”.</li><li>Turn it on again after verifying the game files in Steam or after a game update.</li></ul><p class="note">It changes one flag and the checksum at the start of <code>TQ.exe</code> after making a backup; “Restore” puts it back.</p></section>
+<section class="panel" data-s="faq"><h3>FAQ</h3>
+<div class="ft"><b>My settings were reset after upgrading?</b><span>The new <code>TQPatch.ini</code> replaced your old one. To keep your settings, replace only <code>dinput8.dll</code> and keep your old <code>TQPatch.ini</code>; new settings that are not in the old file are on by default.</span></div>
+<div class="ft"><b>The fifth “Menu Scene” option shows Eternal Embers in English while the game is in Chinese?</b><span>That is how the original game shows it. The patch gives it its Chinese name; if it is still in English, check that <code>TextFix</code> is 1 in <code>TQPatch.ini</code> (if the line is not there, it is on) and that you have the latest patch.</span></div>
+<div class="ft"><b>Why does Quick Pickup not take equipment?</b><span>In the original game this key only takes gold, potions, relics and charms; click the name to pick up equipment.</span></div>
+<div class="ft"><b>The camera is not restored?</b><span>First check that you have the latest patch (the first line of <code>TQPatch.log</code> shows the version), and that <code>RememberCamera</code> is 1 in <code>TQPatch.ini</code>. The camera is saved only when you return to the main menu; if you close the window or the game crashes, the last saved one is used. It also cannot be saved if the game is in a folder where files cannot be written.</span></div>
+<div class="ft"><b>Items fell into the ground or out of reach?</b><span>The patch puts them back where they dropped (only while you are the only player). Items less than 2 m lower than where they dropped and not more than 5 m away are not moved: click the name if you can see it; gold, potions, relics and charms can also be picked up by walking over and pressing Quick Pickup.</span></div>
+<div class="ft"><b>The map zoom resets to maximum every time I enter the game?</b><span>The original game does this too; the patch does not cause it. The zoom is lost if you never open the map in that session, or if you press OK in the options while in game. Open the map once per session, move the mouse and close it, and the zoom is kept. Before changing options, set the zoom and return to the main menu once.</span></div></section>
+<section class="panel" data-s="uninstall"><h3>Uninstall</h3><ol><li>For characters that dual wield only because of equipment, first take the second weapon out of the off hand, save and exit.</li><li>If you turned on 4 GB, close the game, double-click <code>TQPatch_4GB.exe</code> and press “Restore” first.</li><li>Delete <code>dinput8.dll</code> and every file whose name starts with <code>TQPatch</code> from the game folder.</li></ol><p class="note">Your saves work as before. If you deleted the files before restoring 4 GB, put <code>TQPatch_4GB.exe</code> back and press “Restore”, or verify the integrity of game files in Steam.</p></section>
+</main>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); }, q = /[?&]lang=(zh|en)\b/.exec(location.search), lang = q ? q[1] : /^zh/i.test(navigator.language || '') ? 'zh' : 'en';
+  function apply() {
+    var z = lang === 'zh'; document.documentElement.lang = z ? 'zh-CN' : 'en'; $('lang').value = lang; $('langtx').textContent = z ? '中文' : 'English'; $('lang').setAttribute('aria-label', z ? '语言' : 'Language');
+    $('home').textContent = z ? '泰坦之旅资料库' : 'Titan Quest Database'; $('home').href = z ? 'zh.html' : 'index.html'; document.title = z ? '电脑 Steam 版补丁 · 泰坦之旅资料库' : 'PC Steam Patch · Titan Quest Database';
+    document.querySelector('meta[name=description]').content = lang === 'zh' ? '《泰坦之旅》电脑 Steam 版补丁：让电脑版也有手机版的难度调整、自动喝药、自动拾取等功能。功能说明、安装和卸载方法。' : 'A patch for Titan Quest on PC Steam: Difficulty Multiplier, automatic potions, automatic pickup and more mobile features. What it does, how to install and remove it.';
+    tqCt('page', 'patch', lang === 'zh' ? '电脑版补丁' : 'PC patch');
+    var m = document.querySelectorAll('main'); for (var i = 0; i < m.length; i++) m[i].hidden = m[i].getAttribute('data-l') !== lang;
+  }
+  $('lang').onchange = function () { lang = $('lang').value; history.replaceState(null, '', location.pathname + '?lang=' + lang + location.hash); apply(); };
+  apply();
+  if (document.querySelector('a[data-ct="patch-baidu"]') && window.fetch) fetch('version.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    var H = { 'patch-baidu': 'https://pan.baidu.com/', 'patch-quark': 'https://pan.quark.cn/' };
+    (j && Array.isArray(j.channels) ? j.channels : []).forEach(function (c) { for (var k in H) if (c && typeof c.url === 'string' && c.url.indexOf(H[k]) === 0) document.querySelectorAll('a[data-ct="' + k + '"]').forEach(function (a) {
+      var z = a.closest('main').getAttribute('data-l') === 'zh'; a.href = c.url; a.lastChild.nodeValue = (z ? c.zh : c.en) + (c.code ? (z ? '（提取码 ' : ' (code ') + c.code + (z ? '）' : ')') : ''); }); });
+  }).catch(function () {});
+})();
+</script>
+</body>
+</html>

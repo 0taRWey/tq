@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Titan Quest Database</title>
+<link rel="canonical" href="https://0tarwey.github.io/tq/index.html">
+<script>
+(function(){function tr(q,T){var K={go:1,n:1,q:1,alt:1},i='',d=function(v){try{return decodeURIComponent(v.replace(/\+/g,' '))}catch(e){return null}},ps=q.split('&');ps.forEach(function(p){if(p.slice(0,2)==='i=')i=d(p.slice(2))||''});return ps.map(function(p){var j=p.indexOf('='),k=j<0?'':p.slice(0,j),v=j<0?null:d(p.slice(j+1));if(!K[k]||v==null)return p;var x=T.x&&T.x[k+'\u0001'+v+'\u0001'+i],e=x!=null?x:T[k]&&T[k][v];return e!=null?k+'='+encodeURIComponent(e):p}).join('&')};var h=location.hash,s=location.search,done=0,go=function(x){if(done)return;done=1;try{sessionStorage.setItem('tq-old','1')}catch(e){}location.replace('index.html'+s+x)};var m=/^#map\/(.*=.*)$/.exec(h);if(!m)return go(h);setTimeout(function(){go(h)},4000);fetch('old/es.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(T){go('#map/'+tr(m[1],T))}).catch(function(){go(h)})})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=index.html"></noscript>
+</head>
+<body><p><a href="index.html">Titan Quest Database</a></p></body>
+</html>

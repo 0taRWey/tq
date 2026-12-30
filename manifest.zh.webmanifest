@@ -1,0 +1,30 @@
+{
+ "id": "/tq/index.html",
+ "name": "泰坦之旅资料库",
+ "short_name": "TQ 资料库",
+ "lang": "zh-CN",
+ "start_url": "./zh.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#121615",
+ "theme_color": "#1a1f1d",
+ "description": "泰坦之旅的非官方资料库：装备、职业BD模拟和地图（玩家自制，非商业）",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
